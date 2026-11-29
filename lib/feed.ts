@@ -48,14 +48,26 @@ export async function listarCategoriasFeed() {
   }
 }
 
+function parseOrigin(value?: string): URL | null {
+  if (!value) return null;
+  try {
+    const parsed = new URL(value);
+    return ["http:", "https:"].includes(parsed.protocol) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 export function fotoFeed(item: ItemFeed): string | undefined {
   const path = item.fotos?.[0]?.url;
-  const api = process.env.NEXT_PUBLIC_API_URL;
-  if (!path || !api) return undefined;
+  const apiBase = parseOrigin(process.env.NEXT_PUBLIC_API_URL);
+  const imagesBase = parseOrigin(process.env.NEXT_PUBLIC_IMAGES_URL);
+  if (!path || (!apiBase && !imagesBase)) return undefined;
   try {
-    const base = new URL(api);
-    const foto = new URL(path, base);
-    if (!["http:", "https:"].includes(foto.protocol) || foto.origin !== base.origin || !foto.pathname.startsWith("/uploads/itens/")) return undefined;
-    return foto.href;
+    const foto = apiBase ? new URL(path, apiBase) : new URL(path);
+    if (!["http:", "https:"].includes(foto.protocol)) return undefined;
+    const fromApi = Boolean(apiBase && foto.origin === apiBase.origin && foto.pathname.startsWith("/uploads/itens/"));
+    const fromBucket = Boolean(imagesBase && foto.origin === imagesBase.origin && foto.pathname.startsWith("/itens/"));
+    return fromApi || fromBucket ? foto.href : undefined;
   } catch { return undefined; }
 }
