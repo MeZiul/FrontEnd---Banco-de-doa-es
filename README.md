@@ -2,9 +2,17 @@
 
 Aplicação acadêmica em Next.js 16, React 19 e Tailwind CSS 4. A API separada usa Express, Better Auth, Prisma e PostgreSQL. O frontend mantém a identidade visual azul da equipe; Storybook reutiliza os componentes da aplicação.
 
-## Executar localmente
+## Como rodar
 
-Use Node.js 24 e npm, como no pipeline. Instale com `npm ci`, configure `NEXT_PUBLIC_API_URL` em `.env.local` conforme o endereço da API escolhida e execute `npm run dev`. A aplicação abre em `http://localhost:5173`.
+Use Node.js 24 e npm, como no pipeline. Instale com `npm ci`, configure `NEXT_PUBLIC_API_URL` em `.env.local` conforme o endereço da API escolhida.
+
+```text
+npm run dev
+npm test
+npm run storybook
+```
+
+A aplicação abre em `http://localhost:5173`. O Storybook abre em `http://localhost:6006`.
 
 `.env.example` documenta a configuração. Não versione `.env.local`, tokens ou senhas. A URL de API é configuração pública, incorporada na build; deve ser definida antes de compilar. A configuração de desenvolvimento `DEV_LOGIN_EMAIL`/`DEV_LOGIN_SENHA` é opcional e não deve ser habilitada em Preview/Production ou testes de visitante.
 
@@ -38,12 +46,13 @@ As telas administrativas mantêm `pagina` no estado da interface e enviam `page`
 ## Verificar
 
 ```text
-node --test tests/*.test.mjs
+npm test
 npm run lint
 npm run build
+npx tsc --noEmit
 ```
 
-A CI executa esses checks. Os testes de contrato não substituem validação da API/banco reais. Cypress usa `http://localhost:5173`; os cenários que criam dados precisam de ambiente próprio e contas de teste, nunca de coleção destrutiva na produção.
+A build gera os tipos de rota do Next.js usados pelo TypeScript. A CI executa testes, lint e build. Os testes de contrato não substituem validação da API/banco reais. Cypress usa `http://localhost:5173`; os cenários que criam dados precisam de ambiente próprio e contas de teste, nunca de coleção destrutiva na produção.
 
 ## Storybook
 
@@ -58,7 +67,7 @@ O modo de desenvolvimento abre em `http://localhost:6006`. A build gera `storybo
 
 O frontend está publicado em `https://doai-doa.app.fslab.dev/`, na VM dedicada, e usa a API pública `https://doai.app.fslab.dev`. `.gitlab-ci.yml` valida pushes e MRs com testes, lint e build; atualmente não executa publicação automática.
 
-Para publicar na VM, siga o [roteiro de implantação](documentacao/deploy-vm.md). A entrada TLS encaminha para o Next.js, e as chamadas do servidor usam `API_INTERNAL_URL` quando configurada. Use os dois arquivos Compose de produção e TLS, preservando a configuração privada da VM. A mudança de endereço público da API exige nova build, porque `NEXT_PUBLIC_API_URL` é incorporada no bundle. A configuração anterior da Vercel foi substituída por este fluxo; sucesso no pipeline comprova validação, não atualização da VM.
+Para publicar na VM, siga o [roteiro de implantação](documentacao/implantacao/deploy-vm.md). A entrada TLS encaminha para o Next.js, e as chamadas do servidor usam `API_INTERNAL_URL` quando configurada. Use os dois arquivos Compose de produção e TLS, preservando a configuração privada da VM. A mudança de endereço público da API exige nova build, porque `NEXT_PUBLIC_API_URL` é incorporada no bundle. A configuração anterior da Vercel foi substituída por este fluxo; sucesso no pipeline comprova validação, não atualização da VM.
 
 ## Limitações conhecidas
 

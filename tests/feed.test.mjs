@@ -6,11 +6,11 @@ import ts from "typescript";
 
 // Execute the real TypeScript helpers and API adapter. Only HTTP and the
 // environment are controlled; fixtures never enter the application's runtime.
-function loadFeed(fetchImpl, { apiUrl = "http://localhost:7340", timeout = AbortSignal.timeout } = {}) {
+function loadFeed(fetchImpl, { apiUrl = "http://localhost:7340", imagesUrl = "https://doai-imagens.web.fslab.dev", timeout = AbortSignal.timeout } = {}) {
   const context = vm.createContext({
     URL, URLSearchParams,
     AbortSignal: { timeout },
-    process: { env: { NEXT_PUBLIC_API_URL: apiUrl } },
+    process: { env: { NEXT_PUBLIC_API_URL: apiUrl, ...(imagesUrl === null ? {} : { NEXT_PUBLIC_IMAGES_URL: imagesUrl }) } },
     fetch: fetchImpl,
   });
   const modules = new Map();
@@ -144,17 +144,27 @@ test("slow HTTP requests are bounded and propagate timeout for the error UI", as
   assert.deepEqual(limits, [10000, 10000]);
 });
 
-test("photos resolve only to API uploads and reject absent, foreign or traversing sources", () => {
+test("photos resolve to API uploads or configured bucket /itens/ and reject absent, foreign or traversing sources", () => {
   const feed = loadFeed();
   const item = url => ({ fotos: [{ url }] });
   assert.equal(feed.fotoFeed(item("/uploads/itens/photo.png")), "http://localhost:7340/uploads/itens/photo.png");
   assert.equal(feed.fotoFeed(item("http://localhost:7340/uploads/itens/photo.webp")), "http://localhost:7340/uploads/itens/photo.webp");
+  assert.equal(feed.fotoFeed(item("https://doai-imagens.web.fslab.dev/itens/photo.jpg")), "https://doai-imagens.web.fslab.dev/itens/photo.jpg");
+  assert.equal(feed.fotoFeed(item("https://doai-imagens.web.fslab.dev/itens/photo.webp")), "https://doai-imagens.web.fslab.dev/itens/photo.webp");
   for (const url of [
     "https://foreign.example/uploads/itens/photo.png", "//foreign.example/uploads/itens/photo.png",
+    "https://foreign.example/itens/photo.png", "//foreign.example/itens/photo.png",
+    "https://doai-imagens.web.fslab.dev/outro/photo.png",
+    "https://doai-imagens.web.fslab.dev/itens/../private/photo.png",
+    "https://doai-imagens.web.fslab.dev/itens/%2e%2e/private",
     "javascript:alert(1)", "data:image/png;base64,AAAA", "/uploads/itens/../../private",
-    "/uploads/itens/%2e%2e/private", "/uploads/other/photo.png",
+    "/uploads/itens/%2e%2e/private", "/uploads/other/photo.png", "/itens/photo.png",
   ]) assert.equal(feed.fotoFeed(item(url)), undefined, url);
   assert.equal(feed.fotoFeed({ fotos: [] }), undefined);
   assert.equal(feed.fotoFeed({}), undefined);
-  assert.equal(loadFeed(undefined, { apiUrl: "invalid" }).fotoFeed(item("/uploads/itens/photo.png")), undefined);
+  assert.equal(loadFeed(undefined, { imagesUrl: null }).fotoFeed(item("https://doai-imagens.web.fslab.dev/itens/photo.jpg")), undefined);
+  assert.equal(loadFeed(undefined, { imagesUrl: "invalid" }).fotoFeed(item("https://doai-imagens.web.fslab.dev/itens/photo.jpg")), undefined);
+  assert.equal(loadFeed(undefined, { imagesUrl: null }).fotoFeed(item("/uploads/itens/photo.png")), "http://localhost:7340/uploads/itens/photo.png");
+  assert.equal(loadFeed(undefined, { apiUrl: "invalid", imagesUrl: null }).fotoFeed(item("/uploads/itens/photo.png")), undefined);
+  assert.equal(loadFeed(undefined, { apiUrl: "invalid" }).fotoFeed(item("https://doai-imagens.web.fslab.dev/itens/photo.jpg")), "https://doai-imagens.web.fslab.dev/itens/photo.jpg");
 });
