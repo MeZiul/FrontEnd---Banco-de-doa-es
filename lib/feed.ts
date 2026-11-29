@@ -58,7 +58,7 @@ function parseOrigin(value?: string): URL | null {
   }
 }
 
-export function fotoFeed(item: ItemFeed): string | undefined {
+export function fotoFeed(item: Partial<Pick<ItemFeed, "fotos">>): string | undefined {
   const path = item.fotos?.[0]?.url;
   const apiBase = parseOrigin(process.env.NEXT_PUBLIC_API_URL);
   const imagesBase = parseOrigin(process.env.NEXT_PUBLIC_IMAGES_URL);
