@@ -55,29 +55,6 @@ function mensagemErroLoginNativo(
   return { erro: "Não foi possível realizar o login. Tente novamente." };
 }
 
-type ErroNativo = {
-  status?: number;
-  message?: string;
-  issues?: { message?: string }[];
-};
-
-function mensagemErroCadastroNativo(erro: ErroNativo): ResultadoAuth {
-  const { status } = erro;
-  if (status === 400) {
-    const mensagem = erro.issues?.[0]?.message || erro.message;
-    if (mensagem) return { erro: mensagem };
-  }
-  if (status === 409) return { erro: "Já existe uma conta com estes dados." };
-  if (status === 429) {
-    return {
-      erro: "Muitas tentativas. Aguarde alguns minutos antes de tentar novamente.",
-    };
-  }
-  return {
-    erro: "Não foi possível criar a conta. Verifique os dados e tente novamente.",
-  };
-}
-
 function temSessaoNativa(
   valor: unknown,
 ): valor is { token: string; user: Record<string, unknown> } {
@@ -89,18 +66,6 @@ function temSessaoNativa(
     typeof sessao.user === "object" &&
     sessao.user !== null &&
     !Array.isArray(sessao.user)
-  );
-}
-
-function temUsuarioCadastrado(valor: unknown): boolean {
-  if (!valor || typeof valor !== "object" || Array.isArray(valor)) return false;
-  const usuario = (valor as { user?: unknown }).user;
-  return Boolean(
-    usuario &&
-    typeof usuario === "object" &&
-    !Array.isArray(usuario) &&
-    typeof (usuario as { id?: unknown }).id === "string" &&
-    (usuario as { id: string }).id,
   );
 }
 
