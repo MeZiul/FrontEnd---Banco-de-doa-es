@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { HelpCenter } from "@/components/help/help-center";
 
 const meta = {
-  title: "Páginas/Central de ajuda",
+  title: "Páginas/Central de Ajuda",
   component: HelpCenter,
   tags: ["autodocs"],
   parameters: { layout: "fullscreen" },

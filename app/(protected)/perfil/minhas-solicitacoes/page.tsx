@@ -49,7 +49,7 @@ export default async function MinhasSolicitacoes({ searchParams }: { searchParam
     return (
       <div className="w-full">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">Minhas Solicitações</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Minhas solicitações</h1>
           <p className="text-slate-500 mt-1">Doações nas quais você demonstrou interesse.</p>
         </div>
         <section role="alert" className="rounded-2xl border bg-white p-6">
@@ -85,7 +85,7 @@ export default async function MinhasSolicitacoes({ searchParams }: { searchParam
     <div className="w-full">
       {/* Cabeçalho da Página mantendo o texto da referência */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Minhas Solicitações</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Minhas solicitações</h1>
         <p className="text-slate-500 mt-1">Doações nas quais você demonstrou interesse.</p>
       </div>
 

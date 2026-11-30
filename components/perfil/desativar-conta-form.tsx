@@ -39,7 +39,7 @@ export function DesativarContaForm() {
             </div>
 
             <p className="text-sm text-slate-500">
-                Ao desativar sua conta, você perderá o acesso às funcionalidades que exigem autenticação no Doaí e todas as suas sessões serão encerradas.
+                Ao desativar sua conta, você perderá o acesso às funcionalidades que exigem autenticação na Doaí e todas as suas sessões serão encerradas.
             </p>
 
             <AlertDialog
@@ -70,7 +70,7 @@ export function DesativarContaForm() {
                         </AlertDialogTitle>
 
                         <AlertDialogDescription>
-                            Sua conta será desativada e você será desconectado do Doaí. Tem certeza de que deseja continuar?
+                            Sua conta será desativada e você será desconectado da Doaí. Tem certeza de que deseja continuar?
                         </AlertDialogDescription>
                     </AlertDialogHeader>
 
@@ -93,7 +93,7 @@ export function DesativarContaForm() {
                             data-test="botao-confirmar-desativacao"
                         >
                             {pendente
-                                ? "Desativando..."
+                                ? "Desativando…"
                                 : "Confirmar desativação"}
                         </Button>
                     </AlertDialogFooter>

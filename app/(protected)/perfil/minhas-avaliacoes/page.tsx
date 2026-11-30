@@ -41,7 +41,7 @@ function cardProps(avaliacao: Avaliacao, usuarioId: string) {
     id: avaliacao._id,
     autor: feitaPorMim ? `Você avaliou ${avaliacao.avaliado_id.nome}` : avaliacao.avaliador_id.nome,
     estrelas: avaliacao.nota,
-    tempo: dias === 0 ? "hoje" : `há ${dias} dia(s)`,
+    tempo: dias === 0 ? "hoje" : `há ${dias} ${dias === 1 ? "dia" : "dias"}`,
     texto: avaliacao.comentario,
     item: avaliacao.item_id.titulo,
     feitaPorMim,
@@ -122,8 +122,8 @@ export default async function MinhasAvaliacoes({
     return (
       <div className="w-full">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">Minhas Avaliações</h1>
-          <p className="mt-1 text-sm text-slate-500">Média {media} · {usuario.total_avaliacoes} avaliação(ões) recebida(s)</p>
+          <h1 className="text-2xl font-bold text-slate-900">Minhas avaliações</h1>
+          <p className="mt-1 text-sm text-slate-500">Média {media} · {usuario.total_avaliacoes} {usuario.total_avaliacoes === 1 ? "avaliação recebida" : "avaliações recebidas"}</p>
         </div>
 
         <section aria-labelledby="avaliacoes-feitas" className="mb-8 space-y-4">
@@ -163,8 +163,8 @@ export default async function MinhasAvaliacoes({
   return (
     <div className="w-full">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Minhas Avaliações</h1>
-        <p className="mt-1 text-sm text-slate-500">Média {media} · {usuario.total_avaliacoes} avaliação(ões) recebida(s)</p>
+        <h1 className="text-2xl font-bold text-slate-900">Minhas avaliações</h1>
+        <p className="mt-1 text-sm text-slate-500">Média {media} · {usuario.total_avaliacoes} {usuario.total_avaliacoes === 1 ? "avaliação recebida" : "avaliações recebidas"}</p>
       </div>
 
       {lista.docs.length === 0 && (

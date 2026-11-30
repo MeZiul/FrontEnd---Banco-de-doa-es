@@ -55,7 +55,7 @@ async function getTokenSessaoOAuth(): Promise<string | undefined> {
       return undefined;
     }
 
-    throw new Error("Não foi possível verificar a sessão OAuth");
+    throw new Error("Não foi possível verificar a sessão OAuth.");
   }
 
   const token = resposta.data?.session?.token;

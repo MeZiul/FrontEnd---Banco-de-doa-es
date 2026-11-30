@@ -1,4 +1,4 @@
-import EsquerdaAutenticacao from "@/components/auth/esqueda-autenticacao";
+import EsquerdaAutenticacao from "@/components/auth/esquerda-autenticacao";
 import { LoginForm } from "@/components/auth/login-form";
 import { exigirVisitante } from "@/lib/auth-guest";
 import { redirect } from "next/navigation";

@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Doaí - Conectando Pessoas e Doações",
+  title: "Doaí - Conectando pessoas e doações",
   description: "Plataforma de doações locais",
 };
 

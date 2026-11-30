@@ -14,7 +14,6 @@ type PublicSiteShellProps = {
 
 export async function PublicSiteShell({ children, exploreSidebar = false, categorias = [] }: PublicSiteShellProps) {
   const usuario = exploreSidebar ? await buscarUsuarioLogado() : null;
-  // Cidade do cadastro de quem está logado; visitante ou cadastro sem cidade não mostra localização.
   const localizacao = usuario && usuario !== "indisponivel" && usuario.cidade && usuario.uf
     ? `${usuario.cidade} - ${usuario.uf}`
     : undefined;

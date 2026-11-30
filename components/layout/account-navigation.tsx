@@ -5,13 +5,8 @@ import { ErroApi, fetchApi } from "@/lib/api";
 import UserDropdown from "@/components/layout/user-dropdown";
 import type { Usuario } from "@/types/usuario";
 
-// Links do cabeçalho: cinza em repouso; azul escuro com sublinhado ao passar o mouse.
 export const LINK_CABECALHO = "text-slate-500 decoration-2 underline-offset-8 transition-colors hover:text-blue-800 hover:underline";
 
-/**
- * Perfil de quem está logado, ou null (visitante). "indisponivel" quando a API falhou por outro motivo.
- * Com `cache`, cabeçalho e barra lateral fazem uma única chamada a /perfil por requisição.
- */
 export const buscarUsuarioLogado = cache(async (): Promise<Usuario | null | "indisponivel"> => {
   const token = await getToken();
   if (!token) return null;

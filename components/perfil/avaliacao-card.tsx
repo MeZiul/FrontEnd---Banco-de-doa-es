@@ -122,7 +122,7 @@ export function AvaliacaoCard({
                 disabled={pendente}
                 className="flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-blue-600 text-white hover:bg-blue-700"
               >
-                {pendente ? "Salvando..." : "Salvar"}
+                {pendente ? "Salvando…" : "Salvar"}
               </button>
               <button
                 type="button"
@@ -152,7 +152,7 @@ export function AvaliacaoCard({
                 className="flex items-center gap-2 rounded-full bg-red-600 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-red-700 disabled:cursor-wait disabled:opacity-60"
               >
                 <Trash2 className="h-4 w-4" />
-                {pendente ? "Removendo..." : "Remover"}
+                {pendente ? "Removendo…" : "Remover"}
               </button>
 
             </>

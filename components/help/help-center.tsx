@@ -30,7 +30,7 @@ export function HelpCenter() {
   return (
     <div className="space-y-8">
       <header className="max-w-3xl">
-        <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-blue-800 dark:text-blue-300"><CircleHelp className="size-4" aria-hidden="true" /> Central de ajuda</p>
+        <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-blue-800 dark:text-blue-300"><CircleHelp className="size-4" aria-hidden="true" /> Central de Ajuda</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 dark:text-slate-100 sm:text-4xl">Como podemos ajudar?</h1>
         <p className="mt-3 text-slate-600 dark:text-slate-300">Orientações rápidas para encontrar, anunciar e combinar uma doação com cuidado.</p>
       </header>
@@ -55,7 +55,7 @@ export function HelpCenter() {
           <h2 id="seguranca-titulo" className="mt-4 text-lg font-bold text-slate-950">Combine com segurança</h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-700">Prefira locais públicos para a retirada. Evite incluir documentos, endereço completo ou outras informações sensíveis no anúncio.</p>
           <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
-            <Link href="/termos" className="text-blue-800 underline underline-offset-4">Termos de uso</Link>
+            <Link href="/termos" className="text-blue-800 underline underline-offset-4">Termos de Uso</Link>
             <Link href="/privacidade" className="text-blue-800 underline underline-offset-4">Privacidade</Link>
           </div>
         </article>

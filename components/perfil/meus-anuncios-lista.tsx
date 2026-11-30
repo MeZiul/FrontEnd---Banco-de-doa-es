@@ -1,4 +1,5 @@
 "use client";
+import { plural } from "@/lib/utils";
 
 import { useActionState, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -111,7 +112,7 @@ function CardAnuncio({ item, ativo }: { item: MeuAnuncio; ativo: boolean }) {
     <div className="space-y-4 p-5">
       <h2 className="text-base font-semibold text-slate-900">{item.titulo}</h2>
       <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${info.classe}`}>{info.nome}</span>
-      <p className="flex items-center gap-2 text-sm text-slate-500"><Users className="h-4 w-4" aria-hidden="true" />{item.total_interesses} manifestação(ões) de interesse no total</p>
+      <p className="flex items-center gap-2 text-sm text-slate-500"><Users className="h-4 w-4" aria-hidden="true" />{plural(item.total_interesses, "manifestação", "manifestações")} de interesse no total</p>
       <div className="flex flex-wrap gap-2">
         {ativo && <button className={botao} disabled={pendente || carregando} onClick={() => verInteresses ? setVerInteresses(false) : consultarInteresses()} aria-expanded={verInteresses} aria-controls={`interesses-${item._id}`}>{verInteresses ? "Ocultar interessados" : "Ver interessados"}</button>}
         {item.status === "DISPONIVEL" && (<button className={botao} disabled={pendente} onClick={iniciarEdicao}>Editar anúncio</button>)}

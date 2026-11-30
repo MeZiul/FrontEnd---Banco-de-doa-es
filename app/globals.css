@@ -126,4 +126,12 @@
   html {
     @apply font-sans;
   }
+  input, select, textarea {
+    font-weight: 400;
+  }
+  /* A lista aberta do select é desenhada pelo sistema e não carrega a Inter; sem isto vira serifada. */
+  option {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
+  }
 }

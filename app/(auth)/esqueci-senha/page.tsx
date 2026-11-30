@@ -1,4 +1,4 @@
-import EsquerdaAutenticacao from "@/components/auth/esqueda-autenticacao";
+import EsquerdaAutenticacao from "@/components/auth/esquerda-autenticacao";
 import { RecuperacaoForm } from "@/components/auth/recuperacao-form";
 
 export default function EsqueciSenhaPage() {

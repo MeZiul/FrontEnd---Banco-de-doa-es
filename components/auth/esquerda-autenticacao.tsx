@@ -15,11 +15,11 @@ export default function EsquerdaAutenticacao() {
                 <DoaiIconCustom />
             </div>
 
-            {/* Centro: Ilustração da Caixa de Doação */}
+            {/* Centro: Ilustração da caixa de doação */}
             <div className="flex flex-1 items-center justify-center">
                 <Image
                     src="/images/caixa-doacao.png"
-                    alt="Ilustração da Caixa de Doação"
+                    alt="Ilustração da caixa de doação"
                     width={640}
                     height={640}
                     sizes="320px"
@@ -33,7 +33,7 @@ export default function EsquerdaAutenticacao() {
 
                 <h2 className="text-2xl font-bold leading-tight">
                     {isLogin
-                        ? "O que sobra pra você pode mudar o dia de alguém."
+                        ? "O que sobra para você pode mudar o dia de alguém."
                         : "Comece a doar em poucos minutos."}
                 </h2>
                 <p className="text-blue-100 text-sm leading-relaxed">

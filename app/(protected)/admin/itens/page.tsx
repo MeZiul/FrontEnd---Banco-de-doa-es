@@ -1,3 +1,4 @@
+import { plural } from "@/lib/utils";
 import { unstable_rethrow } from "next/navigation";
 import { fetchApiAutenticado } from "@/lib/auth-server";
 import { AdminCardHeader } from "@/components/admin/admin-card-header";
@@ -45,7 +46,7 @@ export default async function AdminItensPage({
         <p className="rounded-2xl border bg-white p-6 text-muted-foreground">Nenhum anúncio encontrado.</p>
       ) : (
         <>
-          <p className="text-sm text-muted-foreground">{lista.totalDocs} anúncio(s) encontrado(s)</p>
+          <p className="text-sm text-muted-foreground">{plural(lista.totalDocs, "anúncio encontrado", "anúncios encontrados")}</p>
           <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {lista.docs.map((item) => <AdminItemCard key={item._id} item={item} />)}
           </ul>

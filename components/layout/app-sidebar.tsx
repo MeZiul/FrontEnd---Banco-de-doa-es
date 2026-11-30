@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import type { CategoriaFeed } from "@/types/feed"
-import { Apple, Armchair, BookOpen, Compass, MapPin, Package, Plus, Refrigerator, Search, Shirt, Sparkles, ToyBrick, UserRound, Monitor, CookingPot, Footprints } from "lucide-react"
+import { Apple, Armchair, BookOpen, Compass, MapPin, Package, Plus, Refrigerator, Shirt, Sparkles, ToyBrick, UserRound, Monitor, CookingPot, Footprints } from "lucide-react"
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, useSidebar } from "@/components/ui/sidebar"
 import { cn } from "@/lib/utils"
 
@@ -47,7 +47,6 @@ function categoryHref(id: string) {
 type AppSidebarProps = {
   categorias?: CategoriaFeed[]
   className?: string
-  /** "Cidade - UF" do cadastro de quem está logado; sem ela a seção Localização não aparece. */
   localizacao?: string
 }
 
@@ -65,21 +64,6 @@ export function AppSidebar({ categorias, className, localizacao }: AppSidebarPro
       className={cn("**:data-[slot=sidebar-inner]:bg-white", className)}
     >
       <SidebarHeader className="shrink-0 gap-4 border-b border-slate-100 px-4 py-5">
-        {/* Busca */}
-        <form action="/busca" method="get" role="search" aria-label="Buscar doações" className="relative">
-          <label htmlFor="busca-lateral" className="sr-only">Buscar doações</label>
-          <Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <input
-            id="busca-lateral"
-            name="busca"
-            type="search"
-            maxLength={200}
-            placeholder="Buscar doações"
-            className="h-10 w-full rounded-full border border-border bg-background pl-10 pr-4 text-sm outline-none focus:border-primary/40 focus:ring-2 focus:ring-primary/20"
-          />
-          <button type="submit" className="sr-only">Buscar</button>
-        </form>
-
         {/* Navegação principal */}
         <div className="space-y-1">
           {nav.map(({ href, label, icon: Icon }) => {

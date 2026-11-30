@@ -1,4 +1,5 @@
 "use client";
+import { plural } from "@/lib/utils";
 
 import AuditoriaCard from "@/components/admin/admin-auditoria-card";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -55,7 +56,7 @@ export default function AdminAuditoriaPage() {
 
                     {data && (
                         <CardDescription>
-                            {data.totalDocs} registro(s) encontrado(s).
+                            {plural(data.totalDocs, "registro encontrado", "registros encontrados")}.
                         </CardDescription>
                     )}
                 </CardHeader>
