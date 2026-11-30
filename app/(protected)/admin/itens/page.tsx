@@ -6,6 +6,7 @@ import { AdminItemCard } from "@/components/admin/admin-item-card";
 import { FeedRetry } from "@/components/feed/feed-retry";
 import { BarraFiltros } from "@/components/shared/barra-filtros";
 import { PaginacaoLinks } from "@/components/shared/paginacao-links";
+import { lerPagina } from "@/lib/paginacao";
 import { FILTROS_ITENS, filtrosValidos } from "@/lib/admin-filtros";
 import type { Paginado } from "@/types/api";
 import type { AdminItem } from "./actions";
@@ -16,8 +17,7 @@ export default async function AdminItensPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const query = await searchParams;
-  const textoPagina = typeof query.pagina === "string" ? query.pagina : "";
-  const page = /^\d+$/.test(textoPagina) && Number.isSafeInteger(Number(textoPagina)) && Number(textoPagina) > 0 ? Number(textoPagina) : 1;
+  const page = lerPagina(query.pagina);
   // Só repassa filtros conhecidos; o resto da URL é ignorado.
   const filtros = filtrosValidos(FILTROS_ITENS, query);
 

@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { ErroApi, fetchApi } from "@/lib/api";
 import { COOKIE_TOKEN, loginDevAtivo } from "@/lib/auth-cookie";
+import { statusDoErro } from "@/lib/erros";
 import {
   autenticarComEmail,
   consultarSessaoNativa,
@@ -92,12 +93,6 @@ function sessaoNativaAtiva(valor: unknown): boolean {
     typeof (usuario as { id?: unknown }).id === "string" &&
     (usuario as { id: string }).id,
   );
-}
-
-function statusDoErro(erro: unknown): number | undefined {
-  if (!erro || typeof erro !== "object" || !("status" in erro))
-    return undefined;
-  return typeof erro.status === "number" ? erro.status : undefined;
 }
 
 async function sessaoValida(token: string): Promise<boolean> {

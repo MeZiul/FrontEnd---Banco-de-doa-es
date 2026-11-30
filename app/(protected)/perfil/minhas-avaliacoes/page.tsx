@@ -3,6 +3,7 @@ import type { Paginado } from "@/types/api";
 import type { Avaliacao } from "@/types/avaliacao";
 import { AvaliacaoCard } from "@/components/perfil/avaliacao-card";
 import { PaginacaoLinks } from "@/components/shared/paginacao-links";
+import { lerPagina } from "@/lib/paginacao";
 
 const LIMITE = 5;
 const CAMINHO = "/perfil/minhas-avaliacoes";
@@ -12,12 +13,6 @@ type Query = {
   feitas?: string | string[];
   recebidas?: string | string[];
 };
-
-function parsePagina(valor: string | string[] | undefined) {
-  if (typeof valor !== "string" || !/^\d+$/.test(valor)) return 1;
-  const pagina = Number(valor);
-  return Number.isSafeInteger(pagina) && pagina > 0 ? pagina : 1;
-}
 
 async function buscarPagina(
   page: number,
@@ -106,8 +101,8 @@ export default async function MinhasAvaliacoes({
   });
 
   if (usuario.perfil === "ADMINISTRADOR") {
-    const solicitadaFeitas = parsePagina(query.feitas);
-    const solicitadaRecebidas = parsePagina(query.recebidas);
+    const solicitadaFeitas = lerPagina(query.feitas);
+    const solicitadaRecebidas = lerPagina(query.recebidas);
     const [feitasInicial, recebidasInicial] = await Promise.all([
       buscarPagina(solicitadaFeitas, { avaliador_id: usuario._id }),
       buscarPagina(solicitadaRecebidas, { avaliado_id: usuario._id }),
@@ -155,7 +150,7 @@ export default async function MinhasAvaliacoes({
     );
   }
 
-  const solicitada = parsePagina(query.page);
+  const solicitada = lerPagina(query.page);
   const listaInicial = await buscarPagina(solicitada);
   const page = paginaAtual(listaInicial, solicitada);
   const lista = page === solicitada ? listaInicial : await buscarPagina(page);

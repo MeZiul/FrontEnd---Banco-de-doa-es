@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Heart } from "lucide-react";
 import type { ReactNode } from "react";
 import { AccountNavigation, buscarUsuarioLogado, LINK_CABECALHO } from "@/components/layout/account-navigation";
-import { AppSidebar } from "@/components/layout/app-sidebar";
+import { AppSidebar, BOTAO_DOACAO } from "@/components/layout/app-sidebar";
+import { NovaDoacaoDialog } from "@/components/doacoes/nova-doacao-dialog";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import type { CategoriaFeed } from "@/types/feed";
 
@@ -17,6 +18,9 @@ export async function PublicSiteShell({ children, exploreSidebar = false, catego
   const localizacao = usuario && usuario !== "indisponivel" && usuario.cidade && usuario.uf
     ? `${usuario.cidade} - ${usuario.uf}`
     : undefined;
+  const podeAnunciar = usuario && usuario !== "indisponivel" && usuario.situacao === "ATIVO" && usuario.cadastro_completo === true && usuario.cidade && usuario.uf && categorias.length > 0
+    ? { cidade: usuario.cidade, uf: usuario.uf }
+    : null;
   const shell = (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-blue-800 focus:shadow-lg">
@@ -47,6 +51,7 @@ export async function PublicSiteShell({ children, exploreSidebar = false, catego
           <AppSidebar
             categorias={categorias}
             localizacao={localizacao}
+            botaoDoacao={podeAnunciar && <NovaDoacaoDialog categorias={categorias} cidade={podeAnunciar.cidade} uf={podeAnunciar.uf} className={BOTAO_DOACAO} />}
             className="md:top-20 md:bottom-0 md:h-[calc(100dvh-5rem)] md:z-30"
           />
           <main id="conteudo" className="min-w-0 flex-1 px-4 py-6 md:px-8 md:py-8">

@@ -9,14 +9,9 @@ import { exigirVisitante } from "@/lib/auth-guest";
 import { autenticarComEmail, encerrarSessaoNativa } from "@/lib/auth-native-client";
 import { destinoInterno, lerLogin, opcoesCookieSessao, validarCadastro, validarCadastroComplementar } from "@/lib/auth-validation";
 import { getToken, validarSessaoNativa } from "@/lib/auth-server";
+import { statusDoErro } from "@/lib/erros";
 
 export type ResultadoAuth = { erro: string };
-
-function statusDoErro(erro: unknown): number | undefined {
-  if (!erro || typeof erro !== "object" || !("status" in erro))
-    return undefined;
-  return typeof erro.status === "number" ? erro.status : undefined;
-}
 
 function mensagemErro(erro: unknown, fallback: string): ResultadoAuth {
   if (

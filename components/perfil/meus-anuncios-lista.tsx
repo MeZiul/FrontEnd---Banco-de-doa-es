@@ -4,8 +4,10 @@ import { cn, plural } from "@/lib/utils";
 import { useActionState, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Package, Users, ListFilter } from "lucide-react";
+import { Users, ListFilter } from "lucide-react";
 import { PaginacaoLinks } from "@/components/shared/paginacao-links";
+import { FeedPhoto } from "@/components/feed/feed-photo";
+import { fotoFeed } from "@/lib/feed";
 import { alterarAnuncio, carregarInteressados } from "@/app/(protected)/perfil/meus-anuncios/actions";
 import type { InteresseAnuncio, MeuAnuncio, StatusItem } from "@/types/item-doacao";
 import { ContatoWhatsApp } from "@/components/perfil/contato-whatsapp";
@@ -34,26 +36,9 @@ const botaoPrimario = cn(botao, "border-blue-600 bg-blue-600 text-white hover:bg
 const campo = "mt-1 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm";
 const areaTexto = cn(campo, "resize-none");
 
-function urlFoto(url?: string) {
-  if (!url) return null;
-  try {
-    const resultado = new URL(url, process.env.NEXT_PUBLIC_API_URL);
-    return ["http:", "https:"].includes(resultado.protocol) ? resultado.href : null;
-  } catch {
-    return null;
-  }
-}
-
 function FotoAnuncio({ item }: { item: MeuAnuncio }) {
-  const [falhou, setFalhou] = useState(false);
-  const foto = urlFoto([...item.fotos].sort((a, b) => a.ordem - b.ordem)[0]?.url);
-  return <div className="flex h-48 items-center justify-center bg-slate-100">
-    {foto && !falhou ? (
-      // As imagens são hospedadas pela API e podem vir de origens configuradas em execução.
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={foto} alt={item.titulo} className="h-full w-full object-cover" onError={() => setFalhou(true)} />
-    ) : <div className="flex flex-col items-center gap-2 text-slate-500"><Package aria-hidden="true" /><span className="text-sm">Sem foto disponível</span></div>}
-  </div>;
+  const principal = [...item.fotos].sort((a, b) => a.ordem - b.ordem)[0];
+  return <FeedPhoto src={principal && fotoFeed({ fotos: [principal] })} titulo={item.titulo} />;
 }
 
 function CardAnuncio({ item, ativo }: { item: MeuAnuncio; ativo: boolean }) {
@@ -111,7 +96,7 @@ function CardAnuncio({ item, ativo }: { item: MeuAnuncio; ativo: boolean }) {
     });
   }
 
-  return <article aria-label={item.titulo} className="relative overflow-hidden rounded-[20px] border border-gray-100 bg-white shadow-sm transition hover:border-blue-200 hover:shadow-md has-[a[data-card-link]:focus-visible]:ring-2 has-[a[data-card-link]:focus-visible]:ring-blue-500">
+  return <article aria-label={item.titulo} className="relative flex flex-col overflow-hidden rounded-[20px] border border-gray-100 bg-white shadow-sm transition hover:border-blue-200 hover:shadow-md has-[a[data-card-link]:focus-visible]:ring-2 has-[a[data-card-link]:focus-visible]:ring-blue-500">
     <FotoAnuncio item={item} />
     <div className="space-y-4 p-5">
       <h2 className="text-base font-semibold text-slate-900"><Link href={`/doacoes/${item._id}`} data-card-link className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">{item.titulo}</Link></h2>
@@ -267,7 +252,7 @@ export function MeusAnunciosLista({ anuncios, ativo, pagina, status }: {
       </Select>
     </div>
     {!visiveis.length && <p role="status" className="rounded-2xl border bg-white p-6 text-slate-500">Nenhum anúncio neste status.</p>}
-    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 xl:grid-cols-3">{visiveis.map((item) => <CardAnuncio key={item._id} item={item} ativo={ativo} />)}</div>
+    <div className="grid auto-rows-fr grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">{visiveis.map((item) => <CardAnuncio key={item._id} item={item} ativo={ativo} />)}</div>
     {filtrados.length > 0 && (
       <div className="mt-6 flex flex-col items-center gap-3 border-t border-gray-200 pt-4">
         <p className="text-sm text-gray-500">

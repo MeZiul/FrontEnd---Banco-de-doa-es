@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
+import { modulosPuros } from "./modulos-puros.mjs";
 
 const usuarioId = "10000000-0000-0000-0000-000000000001";
 const itemId = "20000000-0000-0000-0000-000000000001";
@@ -40,6 +41,7 @@ function ambiente({ usuario = usuarioId, status = "DOADO", erro = null, erroEscr
             return { _id: itemId };
           },
         };
+        if (Object.hasOwn(modulosPuros, nome)) return modulosPuros[nome];
         throw new Error(`Import inesperado ${nome}`);
       }
     };

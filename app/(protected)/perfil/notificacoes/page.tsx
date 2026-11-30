@@ -3,6 +3,7 @@ import { fetchApiAutenticado } from "@/lib/auth-server";
 import { FeedRetry } from "@/components/feed/feed-retry";
 import { NotificacaoLida } from "@/components/perfil/notificacao-lida";
 import { PaginacaoLinks } from "@/components/shared/paginacao-links";
+import { lerPagina } from "@/lib/paginacao";
 import type { Paginado } from "@/types/api";
 
 type Notificacao = {
@@ -18,13 +19,7 @@ export default async function Notificacoes({
   searchParams: Promise<{ page?: string }>;
 }) {
   const query = await searchParams;
-  const page =
-    query.page &&
-    /^\d+$/.test(query.page) &&
-    Number.isSafeInteger(Number(query.page)) &&
-    Number(query.page) > 0
-      ? Number(query.page)
-      : 1;
+  const page = lerPagina(query.page);
   let lista: Paginado<Notificacao>;
   try {
     lista = await fetchApiAutenticado<Paginado<Notificacao>>("notificacoes", {

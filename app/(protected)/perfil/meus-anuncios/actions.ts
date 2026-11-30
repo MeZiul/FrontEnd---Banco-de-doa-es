@@ -68,14 +68,6 @@ export async function carregarInteressados(id: string): Promise<{ interesses: In
           if (detalhes.status === "ACEITO" && itemId === id) {
             telefone = detalhes.usuario_interessado_id.telefone ?? null;
           }
-
-          // Diagnóstico temporário (sem expor o número).
-          console.log("[Contato do interesse]", {
-            interesseId: interesse._id,
-            status: detalhes.status,
-            itemCorresponde: itemId === id,
-            telefoneDisponivel: Boolean(telefone)
-          });
         } catch (erro) {
           unstable_rethrow(erro);
 

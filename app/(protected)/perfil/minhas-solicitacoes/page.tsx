@@ -10,6 +10,7 @@ import type { Solicitacao, StatusSolicitacao } from "@/types/solicitacao";
 import { ContatoWhatsApp } from "@/components/perfil/contato-whatsapp";
 import { CancelarSolicitacaoForm } from "@/components/perfil/cancelar-solicitacao-form";
 import { fotoFeed } from "@/lib/feed";
+import { lerPagina } from "@/lib/paginacao";
 import { FeedPhoto } from "@/components/feed/feed-photo";
 
 const ITENS_POR_PAGINA = 5;
@@ -25,12 +26,6 @@ const statusInfo: Record<StatusSolicitacao, { label: string; className: string; 
 
 function formatarData(data: string) {
   return new Date(data).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
-}
-
-function lerPagina(valor?: string) {
-  return valor && /^\d+$/.test(valor) && Number.isSafeInteger(Number(valor)) && Number(valor) > 0
-    ? Number(valor)
-    : 1;
 }
 
 export default async function MinhasSolicitacoes({ searchParams }: { searchParams: Promise<{ page?: string }> }) {

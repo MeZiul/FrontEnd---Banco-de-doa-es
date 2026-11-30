@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import type { ReactNode } from "react"
 import type { CategoriaFeed } from "@/types/feed"
 import { Apple, Armchair, BookOpen, Compass, MapPin, Package, Plus, Refrigerator, Shirt, Sparkles, ToyBrick, UserRound, Monitor, CookingPot, Footprints } from "lucide-react"
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, useSidebar } from "@/components/ui/sidebar"
@@ -10,17 +11,6 @@ import { cn } from "@/lib/utils"
 const nav = [
   { href: "/busca", label: "Explorar tudo", icon: Compass },
   { href: "/perfil", label: "Sua conta", icon: UserRound }
-]
-
-const defaultCategories = [
-  "Alimentos",
-  "Roupas",
-  "Móveis",
-  "Eletrodomésticos",
-  "Livros e Estudos",
-  "Brinquedos",
-  "Higiene",
-  "Outros"
 ]
 
 function iconForCategory(name: string) {
@@ -39,25 +29,24 @@ function iconForCategory(name: string) {
   return Package;
 }
 
+export const BOTAO_DOACAO = "flex h-11 w-full items-center justify-center gap-2 rounded-full bg-yellow-400 text-sm font-semibold text-gray-900 transition-colors hover:bg-yellow-500"
+
 function categoryHref(id: string) {
   const params = new URLSearchParams({ categoria_id: id })
   return `/busca?${params.toString()}`
 }
 
 type AppSidebarProps = {
-  categorias?: CategoriaFeed[]
+  categorias: CategoriaFeed[]
   className?: string
   localizacao?: string
+  botaoDoacao?: ReactNode
 }
 
-export function AppSidebar({ categorias, className, localizacao }: AppSidebarProps) {
+export function AppSidebar({ categorias, className, localizacao, botaoDoacao }: AppSidebarProps) {
   const pathname = usePathname()
   const { setOpenMobile } = useSidebar()
   const closeMobile = () => setOpenMobile(false)
-  const usesDefaultCategories = categorias === undefined
-  const categoryOptions = usesDefaultCategories
-    ? defaultCategories.map(nome => ({ nome, _id: undefined }))
-    : categorias
 
   return (
     <Sidebar variant="sidebar" collapsible="offcanvas"
@@ -91,10 +80,10 @@ export function AppSidebar({ categorias, className, localizacao }: AppSidebarPro
         </div>
 
         {/* Botão de doação */}
-        <Link href="/doacoes/nova" onClick={closeMobile} className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-yellow-400 text-sm font-semibold text-gray-900 transition-colors hover:bg-yellow-500">
+        {botaoDoacao ?? <Link href="/doacoes/nova" onClick={closeMobile} className={BOTAO_DOACAO}>
           <Plus aria-hidden="true" className="h-4 w-4" />
           Faça uma doação
-        </Link>
+        </Link>}
       </SidebarHeader>
 
       <SidebarContent className="gap-4 px-4 py-4">
@@ -120,12 +109,12 @@ export function AppSidebar({ categorias, className, localizacao }: AppSidebarPro
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <ul className="space-y-1">
-              {categoryOptions.map((categoria) => {
+              {categorias.map((categoria) => {
                 const Icon = iconForCategory(categoria.nome)
                 return (
-                  <li key={categoria._id ?? categoria.nome}>
+                  <li key={categoria._id}>
                     <Link
-                      href={categoria._id ? categoryHref(categoria._id) : usesDefaultCategories ? "/" : "/busca"}
+                      href={categoryHref(categoria._id)}
                       onClick={closeMobile}
                       className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
                     >

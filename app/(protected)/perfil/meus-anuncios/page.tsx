@@ -1,12 +1,7 @@
 import { fetchApiAutenticado, getUsuarioLogado } from "@/lib/auth-server";
+import { lerPagina } from "@/lib/paginacao";
 import { MeusAnunciosLista } from "@/components/perfil/meus-anuncios-lista";
 import type { MeuAnuncio } from "@/types/item-doacao";
-
-function lerPagina(valor: string | string[] | undefined) {
-  if (typeof valor !== "string" || !/^\d+$/.test(valor)) return 1;
-  const pagina = Number(valor);
-  return Number.isSafeInteger(pagina) && pagina > 0 ? pagina : 1;
-}
 
 export default async function MeusAnuncios({
   searchParams,
