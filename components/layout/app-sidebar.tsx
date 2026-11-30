@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation"
 import type { CategoriaFeed } from "@/types/feed"
 import { Apple, Armchair, BookOpen, Compass, MapPin, Package, Plus, Refrigerator, Search, Shirt, Sparkles, ToyBrick, UserRound, Monitor, CookingPot, Footprints } from "lucide-react"
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, useSidebar } from "@/components/ui/sidebar"
-import { Slider } from "@/components/ui/slider"
 import { cn } from "@/lib/utils"
 
 const nav = [
@@ -48,10 +47,11 @@ function categoryHref(id: string) {
 type AppSidebarProps = {
   categorias?: CategoriaFeed[]
   className?: string
-  locationIllustrative?: boolean
+  /** "Cidade - UF" do cadastro de quem está logado; sem ela a seção Localização não aparece. */
+  localizacao?: string
 }
 
-export function AppSidebar({ categorias, className, locationIllustrative = false }: AppSidebarProps) {
+export function AppSidebar({ categorias, className, localizacao }: AppSidebarProps) {
   const pathname = usePathname()
   const { setOpenMobile } = useSidebar()
   const closeMobile = () => setOpenMobile(false)
@@ -115,30 +115,19 @@ export function AppSidebar({ categorias, className, locationIllustrative = false
 
       <SidebarContent className="gap-4 px-4 py-4">
         {/* Localização */}
-        <SidebarGroup className="space-y-3 p-0">
-          <SidebarGroupLabel className="px-0 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Localização
-          </SidebarGroupLabel>
-          <SidebarGroupContent className="space-y-2">
-            <div className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm">
-              <MapPin className="size-4 shrink-0 text-primary" />
-              <span className="min-w-0 truncate">Vilhena - RO</span>
-            </div>
-            <div className="px-1">
-              <Slider
-                aria-label={locationIllustrative ? "Raio ilustrativo da busca" : "Raio da busca"}
-                disabled={locationIllustrative}
-                defaultValue={[50]}
-                max={100}
-                step={1}
-                className="py-1"
-              />
-              <span className="mt-1 block text-xs text-muted-foreground">
-                {locationIllustrative ? "Raio ilustrativo de 50 km" : "Raio de 50 km"}
-              </span>
-            </div>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {localizacao && (
+          <SidebarGroup className="space-y-3 p-0">
+            <SidebarGroupLabel className="px-0 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Localização
+            </SidebarGroupLabel>
+            <SidebarGroupContent className="space-y-2">
+              <div className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm">
+                <MapPin className="size-4 shrink-0 text-primary" />
+                <span className="min-w-0 truncate">{localizacao}</span>
+              </div>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
 
         {/* Categorias */}
         <SidebarGroup className="space-y-2 p-0">

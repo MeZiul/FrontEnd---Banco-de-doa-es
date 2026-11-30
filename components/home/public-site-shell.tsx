@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import type { ReactNode } from "react";
-import { AccountNavigation } from "@/components/layout/account-navigation";
+import { AccountNavigation, buscarUsuarioLogado, LINK_CABECALHO } from "@/components/layout/account-navigation";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import type { CategoriaFeed } from "@/types/feed";
@@ -12,7 +12,12 @@ type PublicSiteShellProps = {
   categorias?: CategoriaFeed[];
 };
 
-export function PublicSiteShell({ children, exploreSidebar = false, categorias = [] }: PublicSiteShellProps) {
+export async function PublicSiteShell({ children, exploreSidebar = false, categorias = [] }: PublicSiteShellProps) {
+  const usuario = exploreSidebar ? await buscarUsuarioLogado() : null;
+  // Cidade do cadastro de quem está logado; visitante ou cadastro sem cidade não mostra localização.
+  const localizacao = usuario && usuario !== "indisponivel" && usuario.cidade && usuario.uf
+    ? `${usuario.cidade} - ${usuario.uf}`
+    : undefined;
   const shell = (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-blue-800 focus:shadow-lg">
@@ -33,8 +38,8 @@ export function PublicSiteShell({ children, exploreSidebar = false, categorias =
             </Link>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold">
-            <Link href="/busca" className="text-slate-700 underline-offset-4 hover:text-blue-800 hover:underline">Explorar doações</Link>
-            <Link href="/ajuda" className="text-slate-700 underline-offset-4 hover:text-blue-800 hover:underline">Ajuda</Link>
+            <Link href="/busca" className={LINK_CABECALHO}>Explorar doações</Link>
+            <Link href="/ajuda" className={LINK_CABECALHO}>Ajuda</Link>
             <AccountNavigation />
           </div>
         </nav>
@@ -43,7 +48,7 @@ export function PublicSiteShell({ children, exploreSidebar = false, categorias =
         <div className="flex w-full flex-1">
           <AppSidebar
             categorias={categorias}
-            locationIllustrative
+            localizacao={localizacao}
             className="md:top-20 md:bottom-0 md:h-[calc(100dvh-5rem)] md:z-30"
           />
           <main id="conteudo" className="min-w-0 flex-1 px-4 py-6 md:px-8 md:py-8">
