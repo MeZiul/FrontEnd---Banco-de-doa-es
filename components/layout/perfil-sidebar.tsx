@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Store, Inbox, Pencil, Star, FileText, LogOut, ChevronRight } from "lucide-react";
+import { Store, Inbox, Pencil, Star, FileText, LogOut, ChevronRight, Flag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BotaoSair } from "@/components/auth/logout-button";
 
@@ -24,6 +24,11 @@ const grupos = [
         href: "/perfil/minhas-avaliacoes",
         label: "Minhas Avaliações",
         icon: Star
+      },
+      {
+        href: "/perfil/minhas-denuncias",
+        label: "Minhas Denúncias",
+        icon: Flag
       }
     ]
   },
