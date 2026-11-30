@@ -12,19 +12,23 @@ const PASSOS = [
   {
     titulo: "Quem doa publica em poucos minutos.",
     texto: "Foto, categoria, estado de conservação e cidade. O anúncio entra na busca para quem está perto.",
+    detalhes: ["Grátis, sem intermediário", "Aparece para quem está perto"],
   },
   {
     titulo: "Quem precisa mostra interesse.",
     texto: "Pelo próprio anúncio, com uma mensagem. Quem doa vê os interessados e escolhe para quem vai doar.",
+    detalhes: ["Mensagem pelo anúncio", "Quem doa escolhe"],
   },
   {
     titulo: "Os dois combinam a retirada.",
     texto: "Com o interesse aceito, a doação fica reservada. Combinem dia, horário e um lugar público e movimentado.",
+    detalhes: ["Doação reservada", "Local público, de dia"],
     link: { href: "/ajuda", rotulo: "Ver orientações de segurança" },
   },
   {
     titulo: "A doação muda de mãos.",
     texto: "Quem recebe confirma o recebimento e os dois se avaliam. A reputação fica no perfil de cada um.",
+    detalhes: ["Recebimento confirmado", "Avaliação dos dois lados"],
   },
 ] as const;
 
@@ -65,7 +69,7 @@ export function JornadaPalco({ abertura, item, src }: { abertura: ReactNode; ite
             <p className="mt-4 text-center text-sm text-blue-200">Simulação da jornada com um anúncio real do Doaí.</p>
           </div>
 
-          <div id="como-funciona" className="scroll-mt-24 pb-16 pt-20 lg:pb-[30vh] lg:pt-10">
+          <div id="como-funciona" className="scroll-mt-24 pb-16 pt-20 lg:pb-[22vh] lg:pt-10">
             <h2 className="max-w-xl text-balance text-3xl font-extrabold tracking-[-0.03em] text-blue-950 sm:text-4xl">
               Do armário de alguém até a casa de quem precisa.
             </h2>
@@ -77,22 +81,27 @@ export function JornadaPalco({ abertura, item, src }: { abertura: ReactNode; ite
                     key={passo.titulo}
                     ref={elemento => { passos.current[indice] = elemento; }}
                     data-etapa={indice}
-                    className="flex gap-5 py-6 sm:gap-7 lg:min-h-[62vh] lg:items-center lg:py-0"
+                    className="flex gap-5 py-7 sm:gap-8 lg:min-h-[46vh] lg:items-center lg:py-0"
                   >
                     <span
                       className={cn(
-                        "grid size-11 shrink-0 place-items-center rounded-full text-base font-extrabold tabular-nums transition-colors duration-500",
+                        "grid size-12 shrink-0 place-items-center rounded-full text-lg font-extrabold tabular-nums transition-colors duration-500 lg:size-16 lg:text-2xl",
                         ativo ? "bg-amber-300 text-blue-950" : "bg-blue-50 text-blue-800",
                       )}
                       aria-hidden="true"
                     >
                       {indice + 1}
                     </span>
-                    <div className={cn("max-w-lg transition-opacity duration-500 lg:opacity-75", ativo && "lg:opacity-100")}>
-                      <h3 className="text-2xl font-bold leading-tight tracking-[-0.02em] text-blue-950 sm:text-[1.75rem]">
+                    <div className={cn("max-w-xl transition-opacity duration-500 lg:opacity-75", ativo && "lg:opacity-100")}>
+                      <h3 className="text-balance text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-blue-950 sm:text-4xl lg:text-[2.75rem]">
                         <span className="sr-only">Passo {indice + 1} de {PASSOS.length}: </span>{passo.titulo}
                       </h3>
-                      <p className="mt-3 text-lg leading-relaxed text-slate-700">{passo.texto}</p>
+                      <p className="mt-4 text-lg leading-relaxed text-slate-700 lg:text-xl">{passo.texto}</p>
+                      <ul className="mt-5 flex flex-wrap gap-2">
+                        {passo.detalhes.map(detalhe => (
+                          <li key={detalhe} className="rounded-full bg-blue-50 px-3.5 py-1.5 text-sm font-semibold text-blue-900">{detalhe}</li>
+                        ))}
+                      </ul>
                       {"link" in passo && (
                         <Link href={passo.link.href} className="mt-4 inline-flex min-h-10 items-center gap-2 font-semibold text-blue-800 underline decoration-blue-800/30 underline-offset-4 hover:decoration-blue-800">
                           {passo.link.rotulo} <ArrowRight className="size-4" aria-hidden="true" />
