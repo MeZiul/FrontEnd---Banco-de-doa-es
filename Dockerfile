@@ -6,6 +6,8 @@ RUN npm ci
 COPY . .
 ARG NEXT_PUBLIC_API_URL=https://doai.app.fslab.dev
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_IMAGES_URL=https://doai-imagens.web.fslab.dev
+ENV NEXT_PUBLIC_IMAGES_URL=$NEXT_PUBLIC_IMAGES_URL
 RUN node --test tests/*.test.mjs && npm run lint && npm run build
 
 FROM node:24-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1 AS runtime
