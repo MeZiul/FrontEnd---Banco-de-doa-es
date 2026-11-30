@@ -13,6 +13,7 @@ import { useState, useTransition } from "react"
 import { cadastrar as cadastrarConta, completarCadastro } from "@/app/(auth)/actions"
 import { unstable_rethrow } from "next/navigation"
 import Link from "next/link"
+import { BotaoSair } from "@/components/auth/logout-button"
 import { authClient } from "@/lib/auth-client";
 
 type SignupFormProps = React.ComponentProps<"form"> & {
@@ -265,6 +266,13 @@ export function SignupForm({
           <Field>
             <Button data-test="buttonCriarConta" type="submit" disabled={carregando}>{carregando ? "Salvando…" : modoGoogle ? "Concluir cadastro" : "Criar conta"}</Button>
           </Field>
+
+          {modoGoogle && (
+            <FieldDescription className="text-center">
+              Não quer terminar agora?{" "}
+              <BotaoSair className="cursor-pointer font-bold text-[#2973ba] underline underline-offset-4 hover:text-[#1e5bb4] disabled:opacity-60" />
+            </FieldDescription>
+          )}
 
           {!modoGoogle && (
             <>

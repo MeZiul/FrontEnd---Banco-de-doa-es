@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Heart } from "lucide-react";
 import type { ReactNode } from "react";
 import { AccountNavigation, buscarUsuarioLogado, LINK_CABECALHO } from "@/components/layout/account-navigation";
@@ -13,10 +14,16 @@ type PublicSiteShellProps = {
   categorias?: CategoriaFeed[];
   // A landing desenha as próprias seções de ponta a ponta.
   larguraTotal?: boolean;
+  // Termos, privacidade e ajuda ficam abertos para quem ainda está terminando o cadastro.
+  permitirCadastroIncompleto?: boolean;
 };
 
-export async function PublicSiteShell({ children, exploreSidebar = false, categorias = [], larguraTotal = false }: PublicSiteShellProps) {
-  const usuario = exploreSidebar ? await buscarUsuarioLogado() : null;
+export async function PublicSiteShell({ children, exploreSidebar = false, categorias = [], larguraTotal = false, permitirCadastroIncompleto = false }: PublicSiteShellProps) {
+  // buscarUsuarioLogado usa cache(): o cabeçalho reaproveita esta mesma consulta.
+  const usuario = await buscarUsuarioLogado();
+  if (!permitirCadastroIncompleto && usuario && usuario !== "indisponivel" && usuario.cadastro_completo !== true) {
+    redirect("/cadastro?origem=google");
+  }
   const localizacao = usuario && usuario !== "indisponivel" && usuario.cidade && usuario.uf
     ? `${usuario.cidade} - ${usuario.uf}`
     : undefined;
