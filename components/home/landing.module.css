@@ -1,0 +1,147 @@
+.raiz {
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.raiz ::selection {
+  background: #fcd34d;
+  color: #172554;
+}
+
+/* Título: cada linha sobe de dentro da própria máscara. */
+.linha {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.linha > span {
+  display: block;
+  animation: subir 1000ms var(--saida) both;
+}
+
+.linha:nth-child(2) > span { animation-delay: 110ms; }
+.linha:nth-child(3) > span { animation-delay: 220ms; }
+
+@keyframes subir {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+
+.surgir {
+  animation: surgir 900ms var(--saida) 380ms both;
+}
+
+.surgirTarde {
+  animation: surgir 900ms var(--saida) 560ms both;
+}
+
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* Cartão: entra do fundo do palco. */
+.cartao {
+  animation: cartao 1100ms var(--saida) 250ms both;
+}
+
+@keyframes cartao {
+  from { opacity: 0; transform: translateY(40px) rotate(-2deg) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Painel de cada etapa: troca com um leve desfoque. */
+.painel {
+  animation: painel 560ms var(--saida) both;
+}
+
+@keyframes painel {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.selo {
+  animation: selo 480ms var(--saida) both;
+}
+
+@keyframes selo {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Barra da etapa atual enche no tempo do autoplay. */
+.encher {
+  transform-origin: left center;
+  animation: encher var(--duracao, 2800ms) linear both;
+}
+
+@keyframes encher {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Números: cada dígito rola de 0 até o valor real; sem animação, já mostra o valor. */
+.digito {
+  display: inline-block;
+  height: 1.1em;
+  overflow: hidden;
+  vertical-align: -0.2em;
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1em;
+  transform: translateY(calc(var(--alvo) * -1.1em));
+  animation: rolar 1600ms var(--saida) both;
+  animation-delay: var(--atraso, 600ms);
+}
+
+@keyframes rolar {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(var(--alvo) * -1.1em)); }
+}
+
+/* Revelação ao rolar: o conteúdo nasce visível; só o que está abaixo da dobra espera. */
+.revelar[data-estado="esperando"] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.revelar[data-estado="visivel"] {
+  transition: opacity 700ms var(--saida), transform 900ms var(--saida);
+  transition-delay: var(--atraso, 0ms);
+}
+
+.foto img {
+  transition: transform 900ms var(--saida);
+}
+
+.foto:hover img,
+.foto:focus-visible img {
+  transform: scale(1.045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linha > span,
+  .surgir,
+  .surgirTarde,
+  .cartao,
+  .painel,
+  .selo,
+  .encher,
+  .coluna {
+    animation: none;
+  }
+
+  .revelar[data-estado="esperando"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .revelar[data-estado="visivel"],
+  .foto img {
+    transition: none;
+  }
+}

@@ -11,9 +11,11 @@ type PublicSiteShellProps = {
   children: ReactNode;
   exploreSidebar?: boolean;
   categorias?: CategoriaFeed[];
+  // A landing desenha as próprias seções de ponta a ponta.
+  larguraTotal?: boolean;
 };
 
-export async function PublicSiteShell({ children, exploreSidebar = false, categorias = [] }: PublicSiteShellProps) {
+export async function PublicSiteShell({ children, exploreSidebar = false, categorias = [], larguraTotal = false }: PublicSiteShellProps) {
   const usuario = exploreSidebar ? await buscarUsuarioLogado() : null;
   const localizacao = usuario && usuario !== "indisponivel" && usuario.cidade && usuario.uf
     ? `${usuario.cidade} - ${usuario.uf}`
@@ -59,7 +61,7 @@ export async function PublicSiteShell({ children, exploreSidebar = false, catego
           </main>
         </div>
       ) : (
-        <main id="conteudo" className="w-full flex-1 px-5 py-8 sm:py-10 md:px-8">
+        <main id="conteudo" className={larguraTotal ? "w-full flex-1" : "w-full flex-1 px-5 py-8 sm:py-10 md:px-8"}>
           {children}
         </main>
       )}
