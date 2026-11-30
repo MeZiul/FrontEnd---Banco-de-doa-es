@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Termos de Uso | Doaí", description:
 
 export default function TermosPublicos() {
   return (
-    <PublicSiteShell>
+    <PublicSiteShell permitirCadastroIncompleto>
       <div className="mx-auto max-w-4xl space-y-5">
         <LegalDocument
           title="Termos de Uso"
