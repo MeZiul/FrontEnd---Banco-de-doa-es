@@ -1,0 +1,39 @@
+.palco {
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+  animation: surgir 1100ms var(--saida) 150ms both;
+}
+
+.texto {
+  animation: surgir 900ms cubic-bezier(0.16, 1, 0.3, 1) 350ms both;
+}
+
+/* Cartão do formulário: sobe com um leve desfoque; os campos entram em sequência. */
+.cartao {
+  animation: surgir 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cartao [data-slot="field-group"] > * {
+  animation: surgir 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cartao [data-slot="field-group"] > :nth-child(1) { animation-delay: 120ms; }
+.cartao [data-slot="field-group"] > :nth-child(2) { animation-delay: 170ms; }
+.cartao [data-slot="field-group"] > :nth-child(3) { animation-delay: 220ms; }
+.cartao [data-slot="field-group"] > :nth-child(4) { animation-delay: 270ms; }
+.cartao [data-slot="field-group"] > :nth-child(5) { animation-delay: 320ms; }
+.cartao [data-slot="field-group"] > :nth-child(6) { animation-delay: 370ms; }
+.cartao [data-slot="field-group"] > :nth-child(n + 7) { animation-delay: 420ms; }
+
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palco,
+  .texto,
+  .cartao,
+  .cartao [data-slot="field-group"] > * {
+    animation: none;
+  }
+}
