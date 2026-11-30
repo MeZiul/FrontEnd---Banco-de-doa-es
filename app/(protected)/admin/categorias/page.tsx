@@ -4,6 +4,7 @@ import { AdminCardHeader } from "@/components/admin/admin-card-header";
 import { AdminCategoriaCard, CategoriaForm } from "@/components/admin/admin-categoria-form";
 import { FeedRetry } from "@/components/feed/feed-retry";
 import { PaginacaoLinks } from "@/components/shared/paginacao-links";
+import { lerPagina } from "@/lib/paginacao";
 import type { Paginado } from "@/types/api";
 import type { AdminCategoria } from "./actions";
 
@@ -13,10 +14,7 @@ export default async function AdminCategoriasPage({
   searchParams: Promise<{ page?: string }>;
 }) {
   const query = await searchParams;
-  const page =
-    query.page && /^\d+$/.test(query.page) && Number.isSafeInteger(Number(query.page)) && Number(query.page) > 0
-      ? Number(query.page)
-      : 1;
+  const page = lerPagina(query.page);
 
   let lista: Paginado<AdminCategoria> | null = null;
   try {

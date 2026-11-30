@@ -4,6 +4,7 @@ import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
 import * as validacao from "../lib/doacao-validation.ts";
+import { modulosPuros } from "./modulos-puros.mjs";
 
 const usuarioId = "10000000-0000-0000-0000-000000000001";
 const outroUsuarioId = "10000000-0000-0000-0000-000000000002";
@@ -68,6 +69,7 @@ function ambiente({
           return {};
         },
       };
+      if (Object.hasOwn(modulosPuros, nome)) return modulosPuros[nome];
       throw new Error(`Import inesperado: ${nome}`);
     },
   };

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
+import { modulosPuros } from "./modulos-puros.mjs";
 
 const JSX = {
   jsx: (type, props, key) => ({ type, props: { ...props, ...(key === undefined ? {} : { key }) } }),
@@ -23,6 +24,7 @@ function carregarPaginacaoLinks() {
       };
       if (nome === "@/components/ui/button") return { buttonVariants: () => "button" };
       if (nome === "@/lib/utils") return { cn: (...classes) => classes.filter(Boolean).join(" ") };
+      if (Object.hasOwn(modulosPuros, nome)) return modulosPuros[nome];
       throw new Error(`Import inesperado no componente de paginação: ${nome}`);
     },
   };
@@ -75,6 +77,7 @@ function carregarPagina({ usuario, resposta }) {
           return resposta(opcoes.params);
         },
       };
+      if (Object.hasOwn(modulosPuros, nome)) return modulosPuros[nome];
       throw new Error(`Import inesperado: ${nome}`);
     },
   };
@@ -218,6 +221,7 @@ function carregarCard({ atualizar = async () => undefined, remover = async () =>
         atualizarAvaliacao: async (...args) => { chamadas.push({ acao: "atualizar", args }); return atualizar(...args); },
         removerAvaliacao: async (...args) => { chamadas.push({ acao: "remover", args }); return remover(...args); },
       };
+      if (Object.hasOwn(modulosPuros, nome)) return modulosPuros[nome];
       throw new Error(`Import inesperado: ${nome}`);
     },
   };
@@ -297,6 +301,7 @@ function carregarAcoes(falha) {
           return {};
         },
       };
+      if (Object.hasOwn(modulosPuros, nome)) return modulosPuros[nome];
       throw new Error(`Import inesperado: ${nome}`);
     },
   };

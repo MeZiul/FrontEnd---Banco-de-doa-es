@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import ts from 'typescript';
+import { modulosPuros } from "./modulos-puros.mjs";
 
 const Link = function Link() { };
 const usuarioId = '65a100000000000000000001';
@@ -62,6 +63,7 @@ function carregar({ usuario = { _id: usuarioId, perfil: 'USUARIO', situacao: 'AT
         };
         if (nome === '@/components/ui/button') return { buttonVariants: () => 'button' };
         if (nome === '@/lib/utils') return { cn: (...classes) => classes.filter(Boolean).join(' ') };
+        if (Object.hasOwn(modulosPuros, nome)) return modulosPuros[nome];
         throw new Error('Import inesperado no componente de paginação: ' + nome);
       },
     };
@@ -108,6 +110,7 @@ function carregar({ usuario = { _id: usuarioId, perfil: 'USUARIO', situacao: 'AT
       if (nome === '@/components/perfil/cancelar-solicitacao-form') return { CancelarSolicitacaoForm: function CancelarSolicitacaoForm() { } };
       if (nome === '@/lib/feed') return { fotoFeed: () => null };
       if (nome === '@/components/feed/feed-photo') return { FeedPhoto: () => null };
+      if (Object.hasOwn(modulosPuros, nome)) return modulosPuros[nome];
       throw new Error('Import inesperado: ' + nome);
     },
   };

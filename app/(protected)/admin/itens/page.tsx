@@ -1,3 +1,4 @@
+import { plural } from "@/lib/utils";
 import { unstable_rethrow } from "next/navigation";
 import { fetchApiAutenticado } from "@/lib/auth-server";
 import { AdminCardHeader } from "@/components/admin/admin-card-header";
@@ -5,6 +6,7 @@ import { AdminItemCard } from "@/components/admin/admin-item-card";
 import { FeedRetry } from "@/components/feed/feed-retry";
 import { BarraFiltros } from "@/components/shared/barra-filtros";
 import { PaginacaoLinks } from "@/components/shared/paginacao-links";
+import { lerPagina } from "@/lib/paginacao";
 import { FILTROS_ITENS, filtrosValidos } from "@/lib/admin-filtros";
 import type { Paginado } from "@/types/api";
 import type { AdminItem } from "./actions";
@@ -15,8 +17,7 @@ export default async function AdminItensPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const query = await searchParams;
-  const textoPagina = typeof query.pagina === "string" ? query.pagina : "";
-  const page = /^\d+$/.test(textoPagina) && Number.isSafeInteger(Number(textoPagina)) && Number(textoPagina) > 0 ? Number(textoPagina) : 1;
+  const page = lerPagina(query.pagina);
   // Só repassa filtros conhecidos; o resto da URL é ignorado.
   const filtros = filtrosValidos(FILTROS_ITENS, query);
 
@@ -45,7 +46,7 @@ export default async function AdminItensPage({
         <p className="rounded-2xl border bg-white p-6 text-muted-foreground">Nenhum anúncio encontrado.</p>
       ) : (
         <>
-          <p className="text-sm text-muted-foreground">{lista.totalDocs} anúncio(s) encontrado(s)</p>
+          <p className="text-sm text-muted-foreground">{plural(lista.totalDocs, "anúncio encontrado", "anúncios encontrados")}</p>
           <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {lista.docs.map((item) => <AdminItemCard key={item._id} item={item} />)}
           </ul>

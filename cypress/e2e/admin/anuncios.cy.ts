@@ -23,12 +23,12 @@ describe("Suite Anúncios – ST-17 a ST-19", () => {
     cy.visit("/admin/itens");
     cy.get("#filtros-itens-busca").hidratado().type(marca);
     cy.contains("button", "Filtrar").click();
-    cy.contains("2 anúncio(s) encontrado(s)", { timeout: 15000 });
+    cy.contains("2 anúncios encontrados", { timeout: 15000 });
     cy.location("search").should("contain", "busca=");
 
     cy.get("#filtros-itens-status").select("CANCELADO");
     cy.contains("button", "Filtrar").click();
-    cy.contains("1 anúncio(s) encontrado(s)", { timeout: 15000 });
+    cy.contains("1 anúncio encontrado", { timeout: 15000 });
     card(`${marca} cadeira`).contains("Cancelado");
     cy.contains("li h2", `${marca} mesa`).should("not.exist");
 

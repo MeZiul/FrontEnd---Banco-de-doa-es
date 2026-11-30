@@ -31,7 +31,6 @@ export const config = {
     matcher: [
         "/perfil/:path*",
         "/admin/:path*",
-        "/itens-doacao/:path*",
         "/doacoes/nova/:path*",
     ],
 };

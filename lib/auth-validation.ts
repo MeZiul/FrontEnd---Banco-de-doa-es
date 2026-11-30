@@ -43,7 +43,7 @@ export function validarCadastro(entrada: unknown): Validacao<Cadastro> {
 }
 export function validarCadastroComplementar(entrada: unknown,): Validacao<DadosComplementaresCadastro> {
   if (!entrada || typeof entrada !== "object" || Array.isArray(entrada)) {
-    return { erro: "Dados de cadastro inválidos" };
+    return { erro: "Dados de cadastro inválidos." };
   }
 
   const valor = entrada as Record<string, unknown>;
@@ -61,21 +61,21 @@ export function validarCadastroComplementar(entrada: unknown,): Validacao<DadosC
 
   if (dados.telefone.length !== 10 && dados.telefone.length !== 11) {
     return {
-      erro: "Informe o telefone com DDD, ex.: (69) 99999-0000",
+      erro: "Informe o telefone com DDD, ex.: (69) 99999-0000.",
     };
   }
 
   if (!dados.uf) {
-    return { erro: "Selecione seu estado" };
+    return { erro: "Selecione seu estado." };
   }
 
   if (dados.cidade.length < 2) {
-    return { erro: "Selecione sua cidade" };
+    return { erro: "Selecione sua cidade." };
   }
 
   if (valor.termos !== true) {
     return {
-      erro: "Você precisa aceitar os termos de uso e a política de privacidade",
+      erro: "Você precisa aceitar os termos de uso e a política de privacidade.",
     };
   }
 

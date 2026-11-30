@@ -125,5 +125,18 @@
   }
   html {
     @apply font-sans;
+    overscroll-behavior-y: none;
+  }
+  input, select, textarea {
+    font-weight: 400;
+  }
+  textarea {
+    resize: none;
+    max-height: 16rem;
+  }
+  /* A lista aberta do select é desenhada pelo sistema e não carrega a Inter; sem isto vira serifada. */
+  option {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
   }
 }

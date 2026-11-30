@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, HandHeart, MapPin, Search } from "lucide-react";
 import { fotoFeed } from "@/lib/feed";
 import type { ItemFeed } from "@/types/feed";
-import { ExpandableDonationCard } from "@/components/home/expandable-donation-card";
+import { DonationCard } from "@/components/home/donation-card";
 import { HomeHero } from "@/components/home/home-hero";
 
 export function PublicHomeContent({ items, feedUnavailable = false }: { items: ItemFeed[]; feedUnavailable?: boolean }) {
@@ -39,7 +39,7 @@ export function PublicHomeContent({ items, feedUnavailable = false }: { items: I
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {items.slice(0, 4).map(item => <ExpandableDonationCard key={item._id} item={item} src={fotoFeed(item)} />)}
+            {items.slice(0, 4).map(item => <DonationCard key={item._id} item={item} src={fotoFeed(item)} />)}
           </div>
         )}
       </section>

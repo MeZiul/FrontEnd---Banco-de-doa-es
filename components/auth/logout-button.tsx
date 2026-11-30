@@ -26,7 +26,7 @@ export function BotaoSair({ className, icone }: { className?: string; icone?: Re
       {erroSaida && <p role="alert" className="px-3 py-2 text-sm text-red-600">{erroSaida}</p>}
       <button type="button" disabled={saindo} aria-busy={saindo} onClick={encerrarSessao} className={className}>
         {icone}
-        {saindo ? "Saindo..." : "Sair"}
+        {saindo ? "Saindo…" : "Sair"}
       </button>
     </>
   );

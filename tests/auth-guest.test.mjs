@@ -5,6 +5,7 @@ import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
 import * as validacao from "../lib/auth-validation.ts";
+import { modulosPuros } from "./modulos-puros.mjs";
 
 const require = createRequire(import.meta.url);
 
@@ -170,6 +171,7 @@ function ambiente({
             SignupForm: () => null,
           };
         }
+        if (Object.hasOwn(modulosPuros, nome)) return modulosPuros[nome];
         throw new Error(`Import inesperado: ${nome}`);
       },
     };

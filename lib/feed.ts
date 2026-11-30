@@ -1,5 +1,6 @@
 import { fetchApi } from "@/lib/api";
 import { ID_DOACAO } from "@/lib/doacao-validation";
+import { lerPagina } from "@/lib/paginacao";
 import type { Paginado } from "@/types/api";
 import { CONDICOES, ORDENACOES, type CategoriaFeed, type FiltrosFeed, type ItemFeed } from "@/types/feed";
 
@@ -10,7 +11,6 @@ export function lerFiltros(query: Query): FiltrosFeed {
   const value = (key: string) => (typeof query[key] === "string" ? query[key].trim() : "");
   const condicao = value("condicao_item");
   const ordenacao = value("ordenacao");
-  const pagina = value("page");
   const uf = value("uf").toUpperCase();
   return {
     busca: value("busca"),
@@ -18,16 +18,8 @@ export function lerFiltros(query: Query): FiltrosFeed {
     cidade: value("cidade"), uf: UFS.includes(uf) ? uf : "",
     condicao_item: Object.hasOwn(CONDICOES, condicao) ? condicao as FiltrosFeed["condicao_item"] : "",
     ordenacao: Object.hasOwn(ORDENACOES, ordenacao) ? ordenacao as FiltrosFeed["ordenacao"] : "recentes",
-    page: /^\d+$/.test(pagina) && Number.isSafeInteger(Number(pagina)) && Number(pagina) > 0 ? Number(pagina) : 1,
+    page: lerPagina(value("page")),
   };
-}
-
-export function urlFeed(filtros: FiltrosFeed, page = filtros.page) {
-  const query = new URLSearchParams();
-  for (const [key, value] of Object.entries({ ...filtros, page })) {
-    if (value !== "") query.set(key, String(value));
-  }
-  return `/?${query.toString()}`;
 }
 
 export function listarFeed(filtros: FiltrosFeed) {

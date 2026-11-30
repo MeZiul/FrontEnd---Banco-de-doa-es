@@ -1,12 +1,7 @@
 import { fetchApiAutenticado, getUsuarioLogado } from "@/lib/auth-server";
+import { lerPagina } from "@/lib/paginacao";
 import { MeusAnunciosLista } from "@/components/perfil/meus-anuncios-lista";
 import type { MeuAnuncio } from "@/types/item-doacao";
-
-function lerPagina(valor: string | string[] | undefined) {
-  if (typeof valor !== "string" || !/^\d+$/.test(valor)) return 1;
-  const pagina = Number(valor);
-  return Number.isSafeInteger(pagina) && pagina > 0 ? pagina : 1;
-}
 
 export default async function MeusAnuncios({
   searchParams,
@@ -19,7 +14,7 @@ export default async function MeusAnuncios({
   return (
     <div className="w-full">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Meus Anúncios</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Meus anúncios</h1>
         <p className="mt-1 text-slate-500">Acompanhe as doações que você publicou.</p>
       </div>
       <MeusAnunciosLista

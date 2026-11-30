@@ -12,17 +12,17 @@ const grupos = [
     itens: [
       {
         href: "/perfil/meus-anuncios",
-        label: "Meus Anúncios",
+        label: "Meus anúncios",
         icon: Store
       },
       {
         href: "/perfil/minhas-solicitacoes",
-        label: "Minhas Solicitações",
+        label: "Minhas solicitações",
         icon: Inbox
       },
       {
         href: "/perfil/minhas-avaliacoes",
-        label: "Minhas Avaliações",
+        label: "Minhas avaliações",
         icon: Star
       }
     ]
@@ -32,7 +32,7 @@ const grupos = [
     itens: [
       {
         href: "/perfil/editar",
-        label: "Editar Perfil",
+        label: "Editar perfil",
         icon: Pencil
       },
       {

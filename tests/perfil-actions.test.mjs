@@ -4,6 +4,7 @@ import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
 import * as validacao from "../lib/perfil-validation.ts";
+import { modulosPuros } from "./modulos-puros.mjs";
 
 function ambiente(arquivo, falha, configuracao = {}) {
   const chamadas = [],
@@ -95,6 +96,7 @@ function ambiente(arquivo, falha, configuracao = {}) {
 
       if (nome === "@/lib/perfil-validation") return validacao;
 
+      if (Object.hasOwn(modulosPuros, nome)) return modulosPuros[nome];
       throw new Error(`Import inesperado: ${nome}`);
     },
   };

@@ -1,4 +1,5 @@
 "use client";
+import { plural } from "@/lib/utils";
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
@@ -27,7 +28,7 @@ export function AdminItemCard({ item }: { item: AdminItem }) {
             {item.usuario_id ? `${item.usuario_id.nome} · ${item.usuario_id.email}` : "Doador não encontrado"}
           </p>
           <p className="text-xs text-slate-500">
-            {item.categoria_id?.nome ?? "Sem categoria"} · {item.cidade}/{item.uf} · {data.format(new Date(item.data_cadastro))} · {item.total_interesses} interessado(s)
+            {item.categoria_id?.nome ?? "Sem categoria"} · {item.cidade}/{item.uf} · {data.format(new Date(item.data_cadastro))} · {plural(item.total_interesses, "interessado", "interessados")}
           </p>
         </div>
         <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${status.classe}`}>{status.nome}</span>

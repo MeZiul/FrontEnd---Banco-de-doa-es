@@ -34,7 +34,7 @@ export default function AdminDenunciasPage() {
 
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-sm text-muted-foreground">
-                    {data ? `${data.totalDocs} denúncias encontradas` : "Carregando total de denúncias..."}
+                    {data ? `${data.totalDocs} denúncias encontradas` : "Carregando total de denúncias…"}
                 </p>
 
                 <div className="flex items-center gap-2">

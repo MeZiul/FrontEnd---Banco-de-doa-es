@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { statusDoErro } from "@/lib/erros";
 import {
   redefinirSenhaNativa,
   solicitarRedefinicaoDeSenha,
@@ -27,12 +28,6 @@ function destinoDeRecuperacao(origem: string | null): string | undefined {
   } catch {
     return undefined;
   }
-}
-
-function statusDoErro(erro: unknown): number | undefined {
-  if (!erro || typeof erro !== "object" || !("status" in erro))
-    return undefined;
-  return typeof erro.status === "number" ? erro.status : undefined;
 }
 
 export async function solicitarRecuperacao(

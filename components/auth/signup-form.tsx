@@ -87,7 +87,7 @@ export function SignupForm({
 
         setErro(modoGoogle
           ? "Não foi possível concluir o cadastro. Tente novamente"
-          : "Não foi possível criar a conta. Tente novamente"
+          : "Não foi possível criar a conta. Tente novamente."
         );
       }
     });
@@ -110,7 +110,7 @@ export function SignupForm({
         setErro(error.message ?? "Não foi possível autenticar com Google");
       }
     } catch {
-      setErro("Erro ao conectar com Google");
+      setErro("Erro ao conectar com Google.");
     }
   }
 
@@ -130,12 +130,12 @@ export function SignupForm({
 
             <p className="text-sm text-balance text-muted-foreground">
               {modoGoogle
-                ? "Complete seus dados para começar a utilizar o Doaí"
-                : "Preencha seus dados. Leva menos de dois minutos"}
+                ? "Complete seus dados para começar a utilizar a Doaí."
+                : "Preencha seus dados. Leva menos de dois minutos."}
             </p>
           </div>
           <Field>
-            <FieldLabel htmlFor="name">Nome Completo</FieldLabel>
+            <FieldLabel htmlFor="name">Nome completo</FieldLabel>
             <Input data-test="nomeCadastro"
               id="name"
               type="text"
@@ -235,7 +235,7 @@ export function SignupForm({
           {!modoGoogle && (
 
             <Field>
-              <FieldLabel htmlFor="confirm-password">Confirmar Senha</FieldLabel>
+              <FieldLabel htmlFor="confirm-password">Confirmar senha</FieldLabel>
               <CampoSenha data-test="confirmarSenhaCadastro"
                 id="confirm-password"
                 autoComplete="new-password"
@@ -263,7 +263,7 @@ export function SignupForm({
             <span>Li e aceito os <Link href="/termos" className="text-blue-700 underline" target="_blank" rel="noopener noreferrer">termos de uso</Link> e a <Link href="/privacidade" className="text-blue-700 underline" target="_blank" rel="noopener noreferrer">política de privacidade</Link> do Doaí</span>
           </label>
           <Field>
-            <Button data-test="buttonCriarConta" type="submit" disabled={carregando}>{carregando ? "Salvando..." : modoGoogle ? "Concluir cadastro" : "Criar Conta"}</Button>
+            <Button data-test="buttonCriarConta" type="submit" disabled={carregando}>{carregando ? "Salvando…" : modoGoogle ? "Concluir cadastro" : "Criar conta"}</Button>
           </Field>
 
           {!modoGoogle && (

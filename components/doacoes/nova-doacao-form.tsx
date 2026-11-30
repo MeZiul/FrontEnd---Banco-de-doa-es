@@ -1,4 +1,5 @@
 "use client";
+import { plural } from "@/lib/utils";
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
@@ -242,7 +243,7 @@ export function NovaDoacaoForm({
       {itemId && (
         <div className="flex flex-wrap gap-4 text-sm font-semibold text-blue-700">
           <Link href={`/doacoes/${itemId}`} className="underline">
-            Ver anúncio e conferir fotos ({enviadas} enviada(s))
+            Ver anúncio e conferir fotos ({plural(enviadas, "enviada", "enviadas")})
           </Link>
           <Link href="/perfil/meus-anuncios" className="underline">
             Meus anúncios
