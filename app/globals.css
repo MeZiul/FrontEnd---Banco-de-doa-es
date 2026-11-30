@@ -125,9 +125,14 @@
   }
   html {
     @apply font-sans;
+    overscroll-behavior-y: none;
   }
   input, select, textarea {
     font-weight: 400;
+  }
+  textarea {
+    resize: vertical;
+    max-height: 16rem;
   }
   /* A lista aberta do select é desenhada pelo sistema e não carrega a Inter; sem isto vira serifada. */
   option {
