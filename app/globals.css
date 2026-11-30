@@ -131,7 +131,7 @@
     font-weight: 400;
   }
   textarea {
-    resize: vertical;
+    resize: none;
     max-height: 16rem;
   }
   /* A lista aberta do select é desenhada pelo sistema e não carrega a Inter; sem isto vira serifada. */

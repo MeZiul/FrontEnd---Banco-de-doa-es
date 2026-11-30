@@ -32,7 +32,7 @@ const statusCores: Record<StatusItem | "TODOS", string> = {
 const botao = "rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-wait disabled:opacity-50";
 const botaoPrimario = cn(botao, "border-blue-600 bg-blue-600 text-white hover:bg-blue-700");
 const campo = "mt-1 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm";
-const areaTexto = cn(campo, "min-h-20 max-h-48 resize-y");
+const areaTexto = cn(campo, "resize-none");
 
 function urlFoto(url?: string) {
   if (!url) return null;
