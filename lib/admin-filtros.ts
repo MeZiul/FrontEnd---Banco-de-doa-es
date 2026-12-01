@@ -1,6 +1,5 @@
 import type { CampoFiltro, OpcaoFiltro } from "@/components/shared/barra-filtros";
 import { STATUS_ITEM } from "@/lib/status-item";
-import { CATEGORIAS_REPORTE, STATUS_REPORTE } from "@/lib/reportes";
 
 const opcoes = (rotulos: Record<string, string>): OpcaoFiltro[] =>
   Object.entries(rotulos).map(([valor, nome]) => ({ valor, nome }));
@@ -21,11 +20,6 @@ export const FILTROS_DENUNCIAS: readonly CampoFiltro[] = [
       CONTEUDO_INAPROPRIADO: "Conteúdo inapropriado", ITEM_PROIBIDO: "Item proibido", FRAUDE: "Fraude", ASSEDIO: "Assédio", SPAM: "Spam", OUTRO: "Outro",
     }),
   },
-];
-
-export const FILTROS_REPORTES: readonly CampoFiltro[] = [
-  { tipo: "select", nome: "status", rotulo: "Status", opcoes: opcoes(STATUS_REPORTE) },
-  { tipo: "select", nome: "categoria", rotulo: "Tipo", opcoes: opcoes(CATEGORIAS_REPORTE) },
 ];
 
 export const FILTROS_AUDITORIA: readonly CampoFiltro[] = [

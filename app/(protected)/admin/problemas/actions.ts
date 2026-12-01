@@ -1,8 +1,8 @@
 "use server";
 
 import { fetchApiAutenticado } from "@/lib/auth-server";
-import { FILTROS_REPORTES, filtrosValidos } from "@/lib/admin-filtros";
-import { STATUS_REPORTE, type CategoriaReporte, type StatusReporte } from "@/lib/reportes";
+import { filtrosValidos } from "@/lib/admin-filtros";
+import { FILTROS_REPORTES, STATUS_REPORTE, type CategoriaReporte, type StatusReporte } from "@/lib/reportes";
 import type { DadosPaginados } from "@/app/(protected)/admin/denuncias/actions";
 
 export interface AdminReporte {

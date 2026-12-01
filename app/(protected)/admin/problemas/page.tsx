@@ -8,8 +8,7 @@ import { AdminReporteCard } from "@/components/admin/admin-reporte-card";
 import { BarraFiltros } from "@/components/shared/barra-filtros";
 import { PaginacaoLinks } from "@/components/shared/paginacao-links";
 import { useFiltrosUrl } from "@/hooks/use-filtros-url";
-import { FILTROS_REPORTES } from "@/lib/admin-filtros";
-import { STATUS_REPORTE, type StatusReporte } from "@/lib/reportes";
+import { FILTROS_REPORTES, STATUS_REPORTE, type StatusReporte } from "@/lib/reportes";
 
 import { listarReportesAction } from "./actions";
 

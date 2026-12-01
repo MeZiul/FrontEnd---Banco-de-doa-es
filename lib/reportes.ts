@@ -1,3 +1,5 @@
+import type { CampoFiltro } from "@/components/shared/barra-filtros";
+
 export const CATEGORIAS_REPORTE = {
   ERRO_TELA: "Algo não funciona ou aparece errado",
   LENTIDAO: "Lentidão ou página que não carrega",
@@ -17,3 +19,11 @@ export const STATUS_REPORTE = {
 
 export type CategoriaReporte = keyof typeof CATEGORIAS_REPORTE;
 export type StatusReporte = keyof typeof STATUS_REPORTE;
+
+const opcoes = (rotulos: Record<string, string>) => Object.entries(rotulos).map(([valor, nome]) => ({ valor, nome }));
+
+// Filtros da lista de problemas no admin (mesmos nomes que a API aceita).
+export const FILTROS_REPORTES: readonly CampoFiltro[] = [
+  { tipo: "select", nome: "status", rotulo: "Status", opcoes: opcoes(STATUS_REPORTE) },
+  { tipo: "select", nome: "categoria", rotulo: "Tipo", opcoes: opcoes(CATEGORIAS_REPORTE) },
+];
