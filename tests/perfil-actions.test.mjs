@@ -123,6 +123,7 @@ function ambiente(arquivo, falha, configuracao = {}) {
 
       return contexto.exports[acao]({ sucesso: false, mensagem: "" }, form);
     },
+    chamar: (acao, ...args) => contexto.exports[acao](...args),
     chamadas,
     chamadasNativas,
     revalidacoes,
@@ -237,7 +238,7 @@ test("reset exige confirmação antes do request e só envia contrato da fachada
 test("desativação encerra a sessão tradicional e redireciona para login", async () => {
   const app = ambiente("../app/(protected)/perfil/editar/actions.ts");
 
-  await assert.rejects(app.executar("desativarConta"), (erro) =>
+  await assert.rejects(app.chamar("desativarConta", "SenhaCerta1", "123456"), (erro) =>
     erro.redirecionar === true &&
     erro.destino === "/login"
   );
@@ -248,7 +249,8 @@ test("desativação encerra a sessão tradicional e redireciona para login", asy
 
   assert.equal(app.chamadas[0].opcoes.token, "token-usuario-autenticado");
 
-  assert.equal(app.chamadas[0].opcoes.body, undefined);
+  // O corpo nasce em outro realm (vm): compara campo a campo.
+  assert.equal(JSON.stringify(app.chamadas[0].opcoes.body), JSON.stringify({ senha: "SenhaCerta1", codigo: "123456" }));
 
   assert.ok(app.chamadas[0].opcoes.signal instanceof AbortSignal);
 
@@ -418,16 +420,13 @@ test("desativação utiliza exclusivamente a identidade da sessão", async () =>
   );
 
   await assert.rejects(
-    app.executar("desativarConta", {
-      id: "outro-usuario",
-      usuarioId: "usuario-alvo",
-      perfil: "ADMINISTRADOR",
-    }),
+    app.chamar("desativarConta", "", "654321"),
     (erro) => erro.destino === "/login",
   );
 
   assert.equal(app.chamadas[0].path, "perfil");
-  assert.equal(app.chamadas[0].opcoes.body, undefined);
+  // Só senha e código seguem no corpo; a identidade vem do token da sessão.
+  assert.equal(JSON.stringify(app.chamadas[0].opcoes.body), JSON.stringify({ codigo: "654321" }));
 
   assert.equal(
     app.chamadas[0].opcoes.token,
