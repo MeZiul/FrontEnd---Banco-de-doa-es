@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowUpRight, CircleHelp, LifeBuoy, ShieldCheck } from "lucide-react";
+import { Bug, CircleHelp, ShieldCheck } from "lucide-react";
+import { RelatarProblema } from "@/components/help/relatar-problema";
 
-const rastreadorProjeto = "https://gitlab.fslab.dev/f-brica-de-software-i-2026-1/banco-de-doa-es/frontend-banco-de-doacoes/-/issues/new";
 const link = "font-semibold text-blue-800 underline underline-offset-4";
 
 type Pergunta = { pergunta: string; resposta: ReactNode };
@@ -110,7 +110,7 @@ const grupos: { titulo: string; perguntas: Pergunta[] }[] = [
   },
 ];
 
-export function HelpCenter() {
+export function HelpCenter({ emailConta }: { emailConta?: string }) {
   return (
     <div className="space-y-8">
       <header className="max-w-3xl">
@@ -159,15 +159,16 @@ export function HelpCenter() {
         </article>
 
         <article className="rounded-3xl border border-amber-300 bg-amber-50 p-6">
-          <LifeBuoy className="size-7 text-amber-900" aria-hidden="true" />
-          <h2 className="mt-4 text-lg font-bold text-slate-950">Encontrou um problema no aplicativo?</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-700">Conte à equipe qual página você abriu, o que tentou fazer e o que aconteceu. O registro técnico é feito no rastreador GitLab do projeto e exige acesso ao projeto.</p>
-          <a href={rastreadorProjeto} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
-            Relatar problema técnico <ArrowUpRight className="size-4" aria-hidden="true" />
-            <span className="sr-only">(abre em nova aba)</span>
+          <Bug className="size-7 text-amber-900" aria-hidden="true" />
+          <h2 className="mt-4 text-lg font-bold text-slate-950">Algo não funcionou?</h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-700">Relate o problema pelo formulário abaixo. Ele chega direto ao painel da equipe, sem precisar de conta em outro sistema.</p>
+          <a href="#relatar-problema" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+            Relatar um problema
           </a>
         </article>
       </section>
+
+      <RelatarProblema emailConta={emailConta} />
     </div>
   );
 }
