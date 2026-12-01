@@ -36,7 +36,8 @@ export function FotoPerfilEditor({ nome, foto }: { nome: string; foto: string | 
     setPrevia(url);
     const dados = new FormData();
     dados.set("foto", arquivo);
-    iniciar(async () => { if (!(await enviar("POST", dados))) setPrevia(null); });
+    // Depois do envio (com sucesso ou não) a foto exibida volta a ser a do servidor.
+    iniciar(async () => { await enviar("POST", dados); setPrevia(null); });
   }
 
   function remover() {
