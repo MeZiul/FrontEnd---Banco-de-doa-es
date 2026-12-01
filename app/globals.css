@@ -140,3 +140,8 @@
     font-weight: 400;
   }
 }
+/* Fotos do anúncio balançam enquanto outra é arrastada (components/doacoes/ordenar-fotos.tsx). */
+@keyframes balancar {
+  0%, 100% { rotate: -1.4deg; }
+  50% { rotate: 1.4deg; }
+}

@@ -2,12 +2,17 @@
 import { plural } from "@/lib/utils";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { criarDoacao } from "@/app/(protected)/doacoes/nova/actions";
 import { validarFotos } from "@/lib/doacao-validation";
 import { CONDICOES, type CategoriaFeed } from "@/types/feed";
 import { UFS } from "@/lib/feed";
 import { CidadeSelect } from "@/components/shared/cidade-select";
+import { OrdenarFotos, type FotoLocal } from "@/components/doacoes/ordenar-fotos";
+import { PreviaAnuncio, type RascunhoAnuncio } from "@/components/doacoes/previa-anuncio";
+
+const MAX_FOTOS = 5;
+type FotoEscolhida = FotoLocal & { arquivo: File };
 
 const campo =
   "mt-1 w-full rounded-lg border border-slate-300 bg-white p-3 text-sm focus-visible:outline-blue-600";
@@ -27,21 +32,63 @@ export function NovaDoacaoForm({
   const [enviadas, setEnviadas] = useState(0);
   const [fotosPendentes, setFotosPendentes] = useState<File[]>([]);
   const [local, setLocal] = useState({ uf, cidade });
+  const [fotos, setFotos] = useState<FotoEscolhida[]>([]);
+  const [rascunho, setRascunho] = useState({ titulo: "", descricao: "", categoria_id: "", condicao_item: "USADO_BOM", bairro: "", condicoes_doacao: "" });
+  const seletor = useRef<HTMLInputElement>(null);
+  const urls = useRef(new Set<string>());
+
+  // Libera as prévias (blob:) ao sair da tela.
+  useEffect(() => {
+    const abertas = urls.current;
+    return () => abertas.forEach((url) => URL.revokeObjectURL(url));
+  }, []);
+
+  function escolherFotos(evento: React.ChangeEvent<HTMLInputElement>) {
+    const novas = [...(evento.target.files ?? [])];
+    evento.target.value = "";
+    if (novas.length === 0) return;
+    try {
+      validarFotos([...fotos.map((f) => f.arquivo), ...novas], MAX_FOTOS);
+    } catch (erro) {
+      setMensagem((erro as Error).message);
+      return;
+    }
+    setMensagem("");
+    setFotos((atuais) => [...atuais, ...novas.map((arquivo) => {
+      const url = URL.createObjectURL(arquivo);
+      urls.current.add(url);
+      return { id: crypto.randomUUID(), url, nome: arquivo.name, arquivo };
+    })]);
+  }
+
+  function removerFoto(id: string) {
+    setFotos((atuais) => atuais.filter((foto) => {
+      if (foto.id !== id) return true;
+      URL.revokeObjectURL(foto.url);
+      urls.current.delete(foto.url);
+      return false;
+    }));
+  }
+
+  const previa: RascunhoAnuncio = {
+    titulo: rascunho.titulo,
+    descricao: rascunho.descricao,
+    categoria: categorias.find((c) => c._id === rascunho.categoria_id)?.nome ?? "",
+    condicao: rascunho.condicao_item,
+    cidade: local.cidade,
+    uf: local.uf,
+    bairro: rascunho.bairro,
+    condicoes: rascunho.condicoes_doacao,
+  };
 
   function enviar(dados: FormData) {
     iniciar(async () => {
       setMensagem("");
       setSucesso(false);
-      let fotos = itemId
-        ? fotosPendentes
-        : dados
-            .getAll("fotos")
-            .filter(
-              (valor): valor is File =>
-                valor instanceof File && valor.name !== "",
-            );
+      // As fotos seguem na ordem escolhida na grade: a primeira vira a capa.
+      let fila = itemId ? fotosPendentes : fotos.map((foto) => foto.arquivo);
       try {
-        validarFotos(fotos, 5 - enviadas);
+        validarFotos(fila, MAX_FOTOS - enviadas);
       } catch (erro) {
         setMensagem((erro as Error).message);
         return;
@@ -59,9 +106,9 @@ export function NovaDoacaoForm({
         }
         id = resultado.itemId;
         setItemId(id);
-        setFotosPendentes(fotos);
+        setFotosPendentes(fila);
       }
-      for (const foto of fotos) {
+      for (const foto of fila) {
         try {
           const multipart = new FormData();
           multipart.append("fotos", foto);
@@ -76,8 +123,8 @@ export function NovaDoacaoForm({
             return;
           }
           setEnviadas((valor) => valor + 1);
-          fotos = fotos.slice(1);
-          setFotosPendentes(fotos);
+          fila = fila.slice(1);
+          setFotosPendentes(fila);
         } catch {
           setMensagem(
             "O anúncio foi salvo, mas o envio da foto não foi confirmado. Confira as fotos antes de reenviar.",
@@ -95,8 +142,14 @@ export function NovaDoacaoForm({
   return (
     <form
       action={enviar}
-      className="space-y-5 rounded-[20px] border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
+      onChange={(evento) => {
+        const campo = evento.target as unknown as HTMLInputElement;
+        if (campo.name in rascunho) setRascunho((atual) => ({ ...atual, [campo.name]: campo.value }));
+      }}
+      className="@container rounded-[20px] border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
     >
+      <div className="grid gap-8 @3xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="min-w-0 space-y-5">
       {!itemId && (
         <fieldset disabled={pendente} className="grid gap-4 sm:grid-cols-2">
           <label className="text-sm font-medium sm:col-span-2">
@@ -200,16 +253,28 @@ export function NovaDoacaoForm({
               className={campo}
             />
           </label>
-          <label className="text-sm font-medium sm:col-span-2">
-            Fotos (opcional)
+          <div className="text-sm font-medium sm:col-span-2">
+            <p>Fotos (opcional)</p>
             <input
-              name="fotos"
+              ref={seletor}
               type="file"
               accept="image/jpeg,image/png,image/webp"
               multiple
-              className={campo}
-              aria-describedby="limites-fotos"
+              onChange={escolherFotos}
+              className="sr-only"
+              tabIndex={-1}
+              aria-hidden="true"
             />
+            <div className="mt-2">
+              <OrdenarFotos
+                fotos={fotos}
+                maximo={MAX_FOTOS}
+                desabilitado={pendente}
+                onOrdenar={(ordem) => setFotos(ordem as FotoEscolhida[])}
+                onRemover={removerFoto}
+                onAdicionar={() => seletor.current?.click()}
+              />
+            </div>
             <span
               id="limites-fotos"
               className="mt-2 block font-normal text-slate-600"
@@ -217,7 +282,7 @@ export function NovaDoacaoForm({
               Até 5 fotos, JPEG, PNG ou WebP, de até 4 MB e 4096 pixels por
               lado. As fotos são enviadas após salvar o anúncio.
             </span>
-          </label>
+          </div>
         </fieldset>
       )}
       {mensagem && (
@@ -250,6 +315,13 @@ export function NovaDoacaoForm({
           </Link>
         </div>
       )}
+      </div>
+      <aside className="hidden @3xl:block">
+        <div className="sticky top-4">
+          <PreviaAnuncio rascunho={previa} capa={fotos[0]?.url} miniaturas={fotos.map((foto) => foto.url)} />
+        </div>
+      </aside>
+      </div>
     </form>
   );
 }
