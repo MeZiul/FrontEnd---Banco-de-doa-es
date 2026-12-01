@@ -15,6 +15,7 @@ test("foto relativa da API ganha a origem da API", () => {
 
 test("URL absoluta http(s) é mantida; outros esquemas e vazios são recusados", () => {
   assert.equal(urlFotoPerfil("https://lh3.googleusercontent.com/a/x", "https://api"), "https://lh3.googleusercontent.com/a/x");
+  assert.equal(urlFotoPerfil("blob:http://localhost/abc", "https://api"), "blob:http://localhost/abc");
   assert.equal(urlFotoPerfil("javascript:alert(1)", "https://api"), undefined);
   assert.equal(urlFotoPerfil("data:image/png;base64,AA", "https://api"), undefined);
   assert.equal(urlFotoPerfil(null, "https://api"), undefined);

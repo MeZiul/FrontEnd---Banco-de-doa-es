@@ -1,9 +1,10 @@
-// Caminhos relativos (/uploads/perfil/...) vêm da própria API; URLs absolutas só se forem http(s).
+// Caminhos relativos (/uploads/perfil/...) vêm da própria API; URLs absolutas só se forem http(s)
+// ou blob: (prévia local de um arquivo recém-escolhido).
 export function urlFotoPerfil(foto: string | null | undefined, apiBase = process.env.NEXT_PUBLIC_API_URL): string | undefined {
   if (!foto) return undefined;
   try {
     const url = foto.startsWith("/") ? (apiBase ? new URL(foto, apiBase) : null) : new URL(foto);
-    return url && ["http:", "https:"].includes(url.protocol) ? url.href : undefined;
+    return url && ["http:", "https:", "blob:"].includes(url.protocol) ? url.href : undefined;
   } catch {
     return undefined;
   }
