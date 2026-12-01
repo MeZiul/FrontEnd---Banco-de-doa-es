@@ -29,7 +29,7 @@ export function NovaDoacaoDialog({ categorias, cidade, uf, className }: {
         Faça uma doação
       </button>
       <Dialog open={aberto} onOpenChange={mudar}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="max-w-2xl lg:max-w-5xl">
           <DialogHeader className="border-b border-slate-100">
             <DialogTitle>Anunciar uma doação</DialogTitle>
             <DialogDescription>Descreva o item e combine a retirada com o interessado escolhido.</DialogDescription>
