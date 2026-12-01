@@ -1,4 +1,5 @@
-export type StatusItem = "DISPONIVEL" | "RESERVADO" | "AGUARDANDO_CONFIRMACAO" | "DOADO" | "CANCELADO";
+export const STATUS_ITENS = ["DISPONIVEL", "RESERVADO", "AGUARDANDO_CONFIRMACAO", "DOADO", "CANCELADO"] as const;
+export type StatusItem = typeof STATUS_ITENS[number];
 export type CondicaoItem = "NOVO" | "SEMINOVO" | "USADO_BOM" | "USADO_REGULAR";
 export type MeuAnuncio = {
   _id: string; usuario_id: string; titulo: string; descricao: string;

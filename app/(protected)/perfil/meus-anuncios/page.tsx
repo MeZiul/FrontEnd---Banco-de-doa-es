@@ -1,7 +1,9 @@
+import { redirect } from "next/navigation";
 import { fetchApiAutenticado, getUsuarioLogado } from "@/lib/auth-server";
 import { lerPagina } from "@/lib/paginacao";
 import { MeusAnunciosLista } from "@/components/perfil/meus-anuncios-lista";
-import type { MeuAnuncio } from "@/types/item-doacao";
+import type { Paginado } from "@/types/api";
+import { STATUS_ITENS, type MeuAnuncio } from "@/types/item-doacao";
 
 export default async function MeusAnuncios({
   searchParams,
@@ -10,7 +12,15 @@ export default async function MeusAnuncios({
 }) {
   const query = await searchParams;
   const usuario = await getUsuarioLogado();
-  const anuncios = await fetchApiAutenticado<MeuAnuncio[]>(`usuario/${encodeURIComponent(usuario._id)}/itens`);
+  const status = STATUS_ITENS.find((valor) => valor === query.status);
+  const params = new URLSearchParams({ page: String(lerPagina(query.page)), limit: "6" });
+  if (status) params.set("status", status);
+  const pagina = await fetchApiAutenticado<Paginado<MeuAnuncio>>(`usuario/${encodeURIComponent(usuario._id)}/itens?${params}`);
+  if (pagina.page > pagina.totalPages) {
+    params.set("page", String(pagina.totalPages));
+    params.delete("limit");
+    redirect(`/perfil/meus-anuncios?${params}`);
+  }
   return (
     <div className="w-full">
       <div className="mb-6">
@@ -18,10 +28,9 @@ export default async function MeusAnuncios({
         <p className="mt-1 text-slate-500">Acompanhe as doações que você publicou.</p>
       </div>
       <MeusAnunciosLista
-        anuncios={anuncios}
+        pagina={pagina}
         ativo={usuario.situacao === "ATIVO"}
-        pagina={lerPagina(query.page)}
-        status={typeof query.status === "string" ? query.status : ""}
+        status={status}
       />
     </div>
   );

@@ -38,7 +38,7 @@ function ambiente({ status = "DISPONIVEL", dono = usuarioId, interesses = [], fa
         fetchApiAutenticado: async (path, opcoes) => {
           chamadas.push({ path, opcoes });
           if (falha) throw falha;
-          if (path === `usuario/${usuarioId}/itens`) return [{ _id: itemId, usuario_id: dono, status }];
+          if (path === `itemdoacao/${itemId}` && !opcoes?.metodo) return { _id: itemId, usuario_id: dono, status };
           if (path === `itens/${itemId}/interesses`) return interesses;
           return {};
         },
@@ -246,4 +246,11 @@ test("edição permite alterar a UF e a cidade do anúncio", async () => {
   assert.equal(chamada.opcoes.metodo, "PUT");
   assert.equal(chamada.opcoes.body.uf, "SP");
   assert.equal(chamada.opcoes.body.cidade, "Campinas");
+});
+test("recusa interesse usando o dono projetado do detalhe sem listar os anúncios", async () => {
+  const app = ambiente({ dono: { _id: usuarioId }, interesses: [{ _id: interesseId, item_id: itemId, status: "PENDENTE" }] });
+  assert.equal((await app.executar("recusar", { interesseId })).sucesso, true);
+  assert.deepEqual(app.chamadas.map(({ path }) => path), [
+    `itemdoacao/${itemId}`, `itens/${itemId}/interesses`, `interesses/${interesseId}/recusar`,
+  ]);
 });
