@@ -9,6 +9,7 @@ import { PaginacaoLinks } from "@/components/shared/paginacao-links";
 import { FeedPhoto } from "@/components/feed/feed-photo";
 import { fotoFeed } from "@/lib/feed";
 import { alterarAnuncio, carregarInteressados } from "@/app/(protected)/perfil/meus-anuncios/actions";
+import type { Paginado } from "@/types/api";
 import type { InteresseAnuncio, MeuAnuncio, StatusItem } from "@/types/item-doacao";
 import { ContatoWhatsApp } from "@/components/perfil/contato-whatsapp";
 import { UfSelect } from "@/components/shared/uf-select";
@@ -188,32 +189,24 @@ function CardAnuncio({ item, ativo }: { item: MeuAnuncio; ativo: boolean }) {
   </article>;
 }
 
-const ANUNCIOS_POR_PAGINA = 6;
 const CAMINHO = "/perfil/meus-anuncios";
 
-// A API (GET /usuario/:id/itens) devolve todos os anúncios de uma vez, sem paginação.
-// Por isso filtro e paginação são feitos aqui, com o estado na URL (?status=&page=).
-export function MeusAnunciosLista({ anuncios, ativo, pagina, status }: {
-  anuncios: MeuAnuncio[];
+export function MeusAnunciosLista({ pagina, ativo, status }: {
+  pagina: Paginado<MeuAnuncio>;
   ativo: boolean;
-  pagina: number;
-  status: string;
+  status?: StatusItem;
 }) {
   const router = useRouter();
-  const filtro: StatusItem | "TODOS" = Object.hasOwn(statusInfo, status) ? (status as StatusItem) : "TODOS";
-  const filtrados = anuncios.filter((item) => filtro === "TODOS" || item.status === filtro);
-  const totalPaginas = Math.max(1, Math.ceil(filtrados.length / ANUNCIOS_POR_PAGINA));
-  // Página além do total (ex.: depois de filtrar) mostra a última.
-  const paginaAtual = Math.min(pagina, totalPaginas);
-  const inicio = (paginaAtual - 1) * ANUNCIOS_POR_PAGINA;
-  const visiveis = filtrados.slice(inicio, inicio + ANUNCIOS_POR_PAGINA);
+  const filtro = status ?? "TODOS";
+  const { docs: anuncios, page, limit, totalPages, totalDocs } = pagina;
+  const inicio = (page - 1) * limit;
 
   // Trocar o filtro volta para a página 1.
   function mudarFiltro(valor: string) {
     router.push(valor === "TODOS" ? CAMINHO : `${CAMINHO}?${new URLSearchParams({ status: valor })}`);
   }
 
-  if (!anuncios.length) return <p className="rounded-2xl border border-gray-100 bg-white p-6 text-slate-500">Você ainda não publicou nenhum anúncio.</p>;
+  if (!totalDocs && !status) return <p className="rounded-2xl border border-gray-100 bg-white p-6 text-slate-500">Você ainda não publicou nenhum anúncio.</p>;
   return <>
     <div className="mb-6 w-full max-w-xs space-y-2">
       <label htmlFor="filtro-status" className="flex items-center gap-2 text-sm font-medium text-slate-600">
@@ -253,16 +246,16 @@ export function MeusAnunciosLista({ anuncios, ativo, pagina, status }: {
         </SelectContent>
       </Select>
     </div>
-    {!visiveis.length && <p role="status" className="rounded-2xl border bg-white p-6 text-slate-500">Nenhum anúncio neste status.</p>}
-    <div className="grid auto-rows-fr grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">{visiveis.map((item) => <CardAnuncio key={item._id} item={item} ativo={ativo} />)}</div>
-    {filtrados.length > 0 && (
+    {!anuncios.length && <p role="status" className="rounded-2xl border bg-white p-6 text-slate-500">Nenhum anúncio neste status.</p>}
+    <div className="grid auto-rows-fr grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">{anuncios.map((item) => <CardAnuncio key={item._id} item={item} ativo={ativo} />)}</div>
+    {anuncios.length > 0 && (
       <div className="mt-6 flex flex-col items-center gap-3 border-t border-gray-200 pt-4">
         <p className="text-sm text-gray-500">
-          Mostrando {inicio + 1}–{inicio + visiveis.length} de {filtrados.length} {filtrados.length === 1 ? "anúncio" : "anúncios"}
+          Mostrando {inicio + 1}–{inicio + anuncios.length} de {totalDocs} {totalDocs === 1 ? "anúncio" : "anúncios"}
         </p>
         <PaginacaoLinks
-          pagina={paginaAtual}
-          totalPaginas={totalPaginas}
+          pagina={page}
+          totalPaginas={totalPages}
           caminho={CAMINHO}
           extras={filtro === "TODOS" ? {} : { status: filtro }}
           rotulo="Paginação dos anúncios"

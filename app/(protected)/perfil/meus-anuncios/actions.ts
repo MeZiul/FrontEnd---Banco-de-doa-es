@@ -7,6 +7,8 @@ import { fetchApiAutenticado, getUsuarioLogado } from "@/lib/auth-server";
 import { campoDoacao, ID_DOACAO, ErroDoacao, validarLocalizacaoDoacao } from "@/lib/doacao-validation";
 import type { InteresseAnuncio, MeuAnuncio, ResultadoAnuncio } from "@/types/item-doacao";
 
+type AnuncioComDono = Pick<MeuAnuncio, "_id" | "status"> & { usuario_id: string | { _id: string } };
+
 type InteresseDetalhado = Omit<InteresseAnuncio, "item_id"> & {
   item_id: string | { _id: string };
 };
@@ -27,9 +29,11 @@ function sucesso(): ResultadoAnuncio {
 async function proprioAnuncio(id: string) {
   const anuncioId = validarId(id, "Identificador de anúncio inválido.");
   const usuario = await getUsuarioLogado();
-  const anuncios = await fetchApiAutenticado<MeuAnuncio[]>(`usuario/${encodeURIComponent(usuario._id)}/itens`);
-  const item = anuncios.find((anuncio) => anuncio._id === anuncioId && anuncio.usuario_id === usuario._id);
-  if (!item) throw new ErroFormulario("Anúncio não encontrado entre suas doações.");
+  const item = await fetchApiAutenticado<AnuncioComDono>(`itemdoacao/${encodeURIComponent(anuncioId)}`);
+  const dono = typeof item.usuario_id === "string" ? item.usuario_id : item.usuario_id?._id;
+  if (item._id !== anuncioId || dono !== usuario._id) {
+    throw new ErroFormulario("Anúncio não encontrado entre suas doações.");
+  }
   return { item, usuario };
 }
 
