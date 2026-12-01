@@ -17,6 +17,8 @@ const server = https.createServer(
         path: request.url,
         headers: {
           ...request.headers,
+          // Sobrescreve qualquer X-Forwarded-For do visitante: só o IP do socket vale.
+          "x-forwarded-for": (request.socket.remoteAddress ?? "").replace(/^::ffff:/, ""),
           "x-forwarded-proto": "https",
           "x-forwarded-host": request.headers.host,
         },

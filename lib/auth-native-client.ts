@@ -4,7 +4,19 @@ import { inferAdditionalFields } from "better-auth/client/plugins";
 const AUTH_BASE_PATH = "/api/auth";
 const AUTH_TIMEOUT_MS = 10_000;
 
-function criarClienteAuthNativo() {
+// IP do visitante (gravado pelo proxy de TLS) para os limites da API contarem por pessoa.
+// Mesma lógica de lib/ip-visitante.ts; fica aqui porque este módulo roda direto no Node nos testes.
+async function cabecalhoVisitante(): Promise<Record<string, string>> {
+  try {
+    const { headers } = await import("next/headers");
+    const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim();
+    return ip ? { "X-Forwarded-For": ip } : {};
+  } catch {
+    return {};
+  }
+}
+
+async function criarClienteAuthNativo() {
   const publicURL = process.env.NEXT_PUBLIC_API_URL;
   if (!publicURL)
     throw new Error("Defina NEXT_PUBLIC_API_URL para conectar à API.");
@@ -18,7 +30,7 @@ function criarClienteAuthNativo() {
       credentials: "omit",
       retry: 0,
       // Chamadas das Server Actions precisam de Origin para o CSRF em produção.
-      headers: { Origin: new URL(publicURL).origin },
+      headers: { Origin: new URL(publicURL).origin, ...(await cabecalhoVisitante()) },
     },
     plugins: [
       inferAdditionalFields({
@@ -38,7 +50,7 @@ export async function autenticarComEmail(
   password: string,
   rememberMe: boolean,
 ) {
-  return criarClienteAuthNativo().signIn.email({
+  return (await criarClienteAuthNativo()).signIn.email({
     email,
     password,
     rememberMe,
@@ -55,7 +67,7 @@ export async function cadastrarComEmail(dados: {
   cidade: string;
   uf: string;
 }) {
-  return criarClienteAuthNativo().signUp.email({
+  return (await criarClienteAuthNativo()).signUp.email({
     ...dados,
     fetchOptions: { signal: AbortSignal.timeout(AUTH_TIMEOUT_MS) },
   });
@@ -65,7 +77,7 @@ export async function solicitarRedefinicaoDeSenha(
   email: string,
   redirectTo: string,
 ) {
-  return criarClienteAuthNativo().requestPasswordReset({
+  return (await criarClienteAuthNativo()).requestPasswordReset({
     email,
     redirectTo,
     fetchOptions: { signal: AbortSignal.timeout(AUTH_TIMEOUT_MS) },
@@ -73,7 +85,7 @@ export async function solicitarRedefinicaoDeSenha(
 }
 
 export async function redefinirSenhaNativa(newPassword: string, token: string) {
-  return criarClienteAuthNativo().resetPassword({
+  return (await criarClienteAuthNativo()).resetPassword({
     newPassword,
     token,
     fetchOptions: { signal: AbortSignal.timeout(AUTH_TIMEOUT_MS) },
@@ -81,7 +93,7 @@ export async function redefinirSenhaNativa(newPassword: string, token: string) {
 }
 
 export async function consultarSessaoNativa(token: string) {
-  return criarClienteAuthNativo().getSession({
+  return (await criarClienteAuthNativo()).getSession({
     fetchOptions: {
       headers: {
         Origin: new URL(process.env.NEXT_PUBLIC_API_URL!).origin,
@@ -93,7 +105,7 @@ export async function consultarSessaoNativa(token: string) {
 }
 
 export async function encerrarSessaoNativa(token: string) {
-  return criarClienteAuthNativo().signOut({
+  return (await criarClienteAuthNativo()).signOut({
     fetchOptions: {
       headers: {
         Origin: new URL(process.env.NEXT_PUBLIC_API_URL!).origin,
@@ -105,7 +117,7 @@ export async function encerrarSessaoNativa(token: string) {
 }
 // Consulta uma sessão nativa do Better Auth utilizando os cookies recebidos pelo servidor Next.js
 export async function consultarSessaoNativaPorCookie(cookieHeader: string,) {
-  return criarClienteAuthNativo().getSession({
+  return (await criarClienteAuthNativo()).getSession({
     fetchOptions: {
       headers: {
         Origin: new URL(process.env.NEXT_PUBLIC_API_URL!).origin,
