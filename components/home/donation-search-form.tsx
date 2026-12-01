@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronDown, Search, SlidersHorizontal } from "lucide-react";
-import { UFS } from "@/lib/feed";
+import { FiltroLocalizacao } from "@/components/home/filtro-localizacao";
 import { CONDICOES, ORDENACOES, type CategoriaFeed, type FiltrosFeed } from "@/types/feed";
 
 const campo = "mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-950 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800";
@@ -49,17 +49,7 @@ export function DonationSearchForm({ filtros, categorias, erroCategorias = false
             {Object.entries(ORDENACOES).map(([valor, rotulo]) => <option key={valor} value={valor}>{rotulo}</option>)}
           </select>
         </label>
-        <label className="text-sm font-semibold text-slate-800">
-          Cidade
-          <input className={campo} name="cidade" defaultValue={filtros.cidade} placeholder="Digite uma cidade" />
-        </label>
-        <label className="text-sm font-semibold text-slate-800">
-          Estado (UF)
-          <select className={campo} name="uf" defaultValue={filtros.uf}>
-            <option value="">Todos os estados</option>
-            {UFS.map(uf => <option key={uf} value={uf}>{uf}</option>)}
-          </select>
-        </label>
+        <FiltroLocalizacao uf={filtros.uf} cidade={filtros.cidade} classeCampo={campo} />
       </div>
       {erroCategorias && <p id="busca-erro-categorias" role="status" className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">Não foi possível carregar as categorias. Os demais filtros continuam disponíveis.</p>}
       <div className="mt-4 flex flex-wrap items-center gap-4 pb-1">
