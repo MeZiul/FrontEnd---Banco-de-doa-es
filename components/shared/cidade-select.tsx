@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { preconnect } from "react-dom";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
 const IBGE = "https://servicodados.ibge.gov.br";
 
@@ -32,10 +33,14 @@ type Props = {
   onValueChange: (cidade: string) => void;
   /** data-test do campo (Cypress). Cada opção recebe "opcaoCidade-<slug>", ex.: opcaoCidade-vilhena */
   dataTest?: string;
+  /** Classes extras do campo (ex.: alinhar a altura com outros filtros). */
+  className?: string;
+  /** No cadastro a cidade é obrigatória; nos filtros, não. */
+  obrigatorio?: boolean;
 };
 
 // Select de cidade com busca: mostra as cidades da UF escolhida.
-export function CidadeSelect({ id, uf, value, onValueChange, dataTest }: Props) {
+export function CidadeSelect({ id, uf, value, onValueChange, dataTest, className, obrigatorio = true }: Props) {
   preconnect(IBGE, { crossOrigin: "anonymous" });
 
   const { data: cidades = [], isPending, isError } = useQuery({
@@ -57,8 +62,8 @@ export function CidadeSelect({ id, uf, value, onValueChange, dataTest }: Props) 
           placeholder="Digite sua cidade"
           autoComplete="address-level2"
           maxLength={100}
-          required
-          className="bg-background"
+          required={obrigatorio}
+          className={cn("bg-background", className)}
           value={value}
           onChange={(evento) => onValueChange(evento.target.value)}
         />
@@ -82,7 +87,7 @@ export function CidadeSelect({ id, uf, value, onValueChange, dataTest }: Props) 
           id={id}
           data-test={dataTest}
           placeholder={!uf ? "Escolha a UF primeiro" : carregando ? "Carregando cidades…" : "Buscar cidade"}
-          className="h-8 w-full min-w-0 rounded-lg border border-input bg-background py-1 pr-8 pl-2.5 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+          className={cn("h-8 w-full min-w-0 rounded-lg border border-input bg-background py-1 pr-8 pl-2.5 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm", className)}
         />
         <Combobox.Trigger
           aria-label="Abrir lista de cidades"
