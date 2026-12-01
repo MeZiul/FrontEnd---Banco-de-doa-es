@@ -1,5 +1,6 @@
-import { TermosConteudo } from "@/components/shared/termos-conteudo";
-import Link from "next/link";
+import { redirect } from "next/navigation";
+
+// Os termos vivem numa página pública só; o atalho antigo do perfil leva até ela.
 export default function TermosPage() {
-  return <div className="w-full space-y-6"><h1 className="text-2xl font-bold text-slate-900">Termos de Uso</h1><TermosConteudo /><Link href="/privacidade" className="text-blue-700 underline">Política de Privacidade</Link></div>;
+  redirect("/termos");
 }

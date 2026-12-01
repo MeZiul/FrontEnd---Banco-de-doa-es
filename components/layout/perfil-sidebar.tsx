@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Store, Inbox, Pencil, Star, FileText, LogOut, ChevronRight } from "lucide-react";
+import { Store, Inbox, Pencil, Star, FileText, LogOut, ChevronRight, CircleHelp, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BotaoSair } from "@/components/auth/logout-button";
 
@@ -36,9 +36,19 @@ const grupos = [
         icon: Pencil
       },
       {
-        href: "/perfil/termos",
+        href: "/ajuda",
+        label: "Central de Ajuda",
+        icon: CircleHelp
+      },
+      {
+        href: "/termos",
         label: "Termos de Uso",
         icon: FileText
+      },
+      {
+        href: "/privacidade",
+        label: "Privacidade",
+        icon: ShieldCheck
       }
     ]
   }
