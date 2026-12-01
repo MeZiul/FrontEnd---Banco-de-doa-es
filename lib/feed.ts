@@ -29,7 +29,7 @@ export function listarFeed(filtros: FiltrosFeed) {
 
 // A landing resume as doações disponíveis; 100 cobre o volume atual em uma chamada.
 export function listarDoacoesLanding() {
-  return fetchApi<Paginado<ItemFeed>>("itemdoacao", { params: { ordenacao: "recentes", limit: 100 }, signal: AbortSignal.timeout(10000) });
+  return fetchApi<Paginado<ItemFeed>>("itemdoacao", { params: { ordenacao: "recentes", limit: 100 }, signal: AbortSignal.timeout(10000), revalidar: 30 });
 }
 
 export async function listarCategoriasFeed() {
@@ -38,7 +38,7 @@ export async function listarCategoriasFeed() {
   // Categorias usam "limite", itens usam "limit".
   const signal = AbortSignal.timeout(10000);
   while (true) {
-    const resultado = await fetchApi<Paginado<CategoriaFeed>>("categorias", { params: { page, limite: 100 }, signal });
+    const resultado = await fetchApi<Paginado<CategoriaFeed>>("categorias", { params: { page, limite: 100 }, signal, revalidar: 300 });
     categorias.push(...resultado.docs);
     if (!resultado.hasNextPage) return categorias;
     page += 1;

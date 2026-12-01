@@ -23,5 +23,5 @@ COPY --from=build --chown=1001:1001 /app/.next/static ./.next/static
 COPY --from=build --chown=1001:1001 /app/public ./public
 USER 1001:1001
 EXPOSE 3000
-HEALTHCHECK --interval=30s --timeout=8s --start-period=30s --retries=3 CMD ["node", "-e", "fetch('http://127.0.0.1:3000/',{signal:AbortSignal.timeout(6000)}).then(async r=>{await r.arrayBuffer();process.exitCode=r.ok?0:1}).catch(()=>{process.exitCode=1})"]
+HEALTHCHECK --interval=30s --timeout=8s --start-period=30s --retries=3 CMD ["node", "-e", "fetch('http://127.0.0.1:3000/favicon.ico',{signal:AbortSignal.timeout(6000)}).then(async r=>{await r.arrayBuffer();process.exitCode=r.ok?0:1}).catch(()=>{process.exitCode=1})"]
 CMD ["node", "server.js"]
