@@ -1,4 +1,4 @@
-import { api, tokenAdmin, pessoaDoSeed, type PapelCypress } from "../../support/api";
+import { api, tokenAdmin, pessoaDoSeed, type PapelCypress, criarPessoa } from "../../support/api";
 
 describe("[QA] Validação dos usuários do seed Cypress", () => {
     const papeis: PapelCypress[] = [
@@ -62,6 +62,13 @@ describe("[QA] Validação dos usuários do seed Cypress", () => {
                 expect(usuario.situacao).to.equal("ATIVO");
                 expect(usuario.cadastro_completo).to.equal(true);
             });
+        });
+    });
+
+    it("deve cadastrar e autenticar um novo usuário", () => {
+        criarPessoa("Cadastro QA").then((pessoa) => {
+            expect(pessoa.id).to.be.a("string").and.not.be.empty;
+            expect(pessoa.token).to.be.a("string").and.not.be.empty;
         });
     });
 });
