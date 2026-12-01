@@ -2,17 +2,11 @@ import { unstable_rethrow } from "next/navigation";
 import { fetchApiAutenticado } from "@/lib/auth-server";
 import { FeedRetry } from "@/components/feed/feed-retry";
 import { NotificacaoLida } from "@/components/perfil/notificacao-lida";
+import { CaixaNotificacoes, type NotificacaoCaixa } from "@/components/perfil/caixa-notificacoes";
 import { PaginacaoLinks } from "@/components/shared/paginacao-links";
 import { lerPagina } from "@/lib/paginacao";
 import type { Paginado } from "@/types/api";
 
-type Notificacao = {
-  _id: string;
-  titulo: string;
-  mensagem: string;
-  lida: boolean;
-  data_criacao: string;
-};
 export default async function Notificacoes({
   searchParams,
 }: {
@@ -20,9 +14,9 @@ export default async function Notificacoes({
 }) {
   const query = await searchParams;
   const page = lerPagina(query.page);
-  let lista: Paginado<Notificacao>;
+  let lista: Paginado<NotificacaoCaixa>;
   try {
-    lista = await fetchApiAutenticado<Paginado<Notificacao>>("notificacoes", {
+    lista = await fetchApiAutenticado<Paginado<NotificacaoCaixa>>("notificacoes", {
       params: { page, limit: 20 },
       signal: AbortSignal.timeout(10000),
     });
@@ -36,42 +30,17 @@ export default async function Notificacoes({
       </section>
     );
   }
+  const temNaoLidas = lista.docs.some((n) => !n.lida);
   return (
     <section className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Notificações</h1>
-        {lista.totalDocs > 0 && <NotificacaoLida />}
+        <div>
+          <h1 className="text-2xl font-bold">Notificações</h1>
+          <p className="mt-1 text-sm text-slate-500">Toque em uma notificação para abrir o que ela se refere.</p>
+        </div>
+        {temNaoLidas && <NotificacaoLida />}
       </div>
-      {lista.docs.length === 0 ? (
-        <p className="rounded-2xl border bg-white p-6">
-          Nenhuma notificação nesta página.
-        </p>
-      ) : (
-        <ul className="space-y-3">
-          {lista.docs.map((n) => (
-            <li
-              key={n._id}
-              className={`space-y-3 rounded-2xl border bg-white p-5 ${n.lida ? "border-gray-100" : "border-blue-200"}`}
-            >
-              <h2 className="font-semibold">
-                {n.titulo}{" "}
-                {!n.lida && (
-                  <span className="text-xs text-blue-700">Não lida</span>
-                )}
-              </h2>
-              <p className="break-words text-sm text-gray-600">{n.mensagem}</p>
-              <time dateTime={n.data_criacao} className="text-xs text-gray-500">
-                {new Intl.DateTimeFormat("pt-BR", {
-                  dateStyle: "short",
-                  timeStyle: "short",
-                  timeZone: "America/Cuiaba",
-                }).format(new Date(n.data_criacao))}
-              </time>
-              {!n.lida && <NotificacaoLida id={n._id} />}
-            </li>
-          ))}
-        </ul>
-      )}
+      <CaixaNotificacoes notificacoes={lista.docs} total={lista.totalDocs} />
       <PaginacaoLinks
         pagina={page}
         totalPaginas={lista.totalPages}
