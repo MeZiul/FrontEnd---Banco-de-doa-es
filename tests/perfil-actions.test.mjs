@@ -156,7 +156,9 @@ test("ação de perfil usa identidade da sessão, ignora alvo injetado e limita 
   );
   assert.equal(app.chamadas[0].path, "perfil");
   assert.equal(app.chamadas[0].opcoes.metodo, "PUT");
-  assert.deepEqual(app.chamadas[0].opcoes.body, perfil);
+  assert.deepEqual(app.chamadas[0].opcoes.body, {
+    nome: perfil.nome, telefone: perfil.telefone, cidade: perfil.cidade, uf: perfil.uf, bio: perfil.bio,
+  });
   assert.ok(app.chamadas[0].opcoes.signal instanceof AbortSignal);
   assert.ok(app.revalidacoes.some(([path]) => path === "/perfil"));
 });

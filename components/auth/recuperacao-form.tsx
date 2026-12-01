@@ -63,7 +63,7 @@ export function RecuperacaoForm({
                     name="novaSenha"
                     autoComplete="new-password"
                     minLength={8}
-                    maxLength={128}
+                    maxLength={72}
                     required
                     disabled={pending}
                     aria-describedby="politicaSenha"
@@ -72,7 +72,7 @@ export function RecuperacaoForm({
                     id="politicaSenha"
                     className="text-xs text-muted-foreground"
                   >
-                    De 8 a 128 caracteres, com maiúscula, minúscula, número e um
+                    De 8 a 72 caracteres, com maiúscula, minúscula, número e um
                     símbolo @$!%*?&.
                   </p>
                 </Field>
@@ -85,7 +85,7 @@ export function RecuperacaoForm({
                     name="confirmarSenha"
                     autoComplete="new-password"
                     minLength={8}
-                    maxLength={128}
+                    maxLength={72}
                     required
                     disabled={pending}
                   />

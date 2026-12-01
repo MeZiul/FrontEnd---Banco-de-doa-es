@@ -61,3 +61,10 @@ test("cookie é HttpOnly e de sessão por padrão; lembrar persiste no máximo s
   assert.deepEqual(opcoesCookieSessao(false, false), { httpOnly: true, secure: false, sameSite: "lax", path: "/" });
   assert.deepEqual(opcoesCookieSessao(true, true), { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 604800 });
 });
+
+test("cadastro valida o teto em bytes UTF-8", () => {
+  const exata = "Aa1!" + "a".repeat(68);
+  assert.equal(validarCadastro({ ...cadastro, senha: exata, confirmarSenha: exata }).dados.senha, exata);
+  const multibyte = "Aa1!" + "é".repeat(35);
+  assert.match(validarCadastro({ ...cadastro, senha: multibyte, confirmarSenha: multibyte }).erro, /72 bytes/);
+});
