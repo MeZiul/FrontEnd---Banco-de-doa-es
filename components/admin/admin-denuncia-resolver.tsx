@@ -96,7 +96,7 @@ export default function AdminDenunciaResolver({
                     required
                     rows={3}
                     className="w-full rounded-md border bg-background p-3"
-                    placeholder="Explique a decisão tomada..."
+                    placeholder="Explique a decisão tomada…"
                 />
             </div>
 
@@ -141,7 +141,7 @@ export default function AdminDenunciaResolver({
                     disabled={salvando || !resposta.trim()}
                     className="rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-50"
                 >
-                    {salvando ? "Salvando..." : "Confirmar resolução"}
+                    {salvando ? "Salvando…" : "Confirmar resolução"}
                 </button>
             </div>
         </section>

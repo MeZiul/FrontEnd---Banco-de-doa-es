@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
+import { modulosPuros } from "./modulos-puros.mjs";
 
 function transpilar(path, require) {
   const contexto = { exports: {}, AbortSignal, require };
@@ -23,6 +24,7 @@ function carregar(path) {
       const page = options.params.page ?? 1;
       return { docs: [{ _id: `registro-pagina-${page}` }], page, totalDocs: 10, totalPages: 2 };
     } };
+    if (Object.hasOwn(modulosPuros, nome)) return modulosPuros[nome];
     throw new Error(`Import inesperado: ${nome}`);
   } };
   const source = readFileSync(new URL(path, import.meta.url), "utf8");

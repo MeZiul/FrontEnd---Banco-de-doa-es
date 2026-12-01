@@ -3,6 +3,7 @@ import type { Paginado } from "@/types/api";
 import type { Avaliacao } from "@/types/avaliacao";
 import { AvaliacaoCard } from "@/components/perfil/avaliacao-card";
 import { PaginacaoLinks } from "@/components/shared/paginacao-links";
+import { lerPagina } from "@/lib/paginacao";
 
 const LIMITE = 5;
 const CAMINHO = "/perfil/minhas-avaliacoes";
@@ -12,12 +13,6 @@ type Query = {
   feitas?: string | string[];
   recebidas?: string | string[];
 };
-
-function parsePagina(valor: string | string[] | undefined) {
-  if (typeof valor !== "string" || !/^\d+$/.test(valor)) return 1;
-  const pagina = Number(valor);
-  return Number.isSafeInteger(pagina) && pagina > 0 ? pagina : 1;
-}
 
 async function buscarPagina(
   page: number,
@@ -41,7 +36,7 @@ function cardProps(avaliacao: Avaliacao, usuarioId: string) {
     id: avaliacao._id,
     autor: feitaPorMim ? `Você avaliou ${avaliacao.avaliado_id.nome}` : avaliacao.avaliador_id.nome,
     estrelas: avaliacao.nota,
-    tempo: dias === 0 ? "hoje" : `há ${dias} dia(s)`,
+    tempo: dias === 0 ? "hoje" : `há ${dias} ${dias === 1 ? "dia" : "dias"}`,
     texto: avaliacao.comentario,
     item: avaliacao.item_id.titulo,
     feitaPorMim,
@@ -106,8 +101,8 @@ export default async function MinhasAvaliacoes({
   });
 
   if (usuario.perfil === "ADMINISTRADOR") {
-    const solicitadaFeitas = parsePagina(query.feitas);
-    const solicitadaRecebidas = parsePagina(query.recebidas);
+    const solicitadaFeitas = lerPagina(query.feitas);
+    const solicitadaRecebidas = lerPagina(query.recebidas);
     const [feitasInicial, recebidasInicial] = await Promise.all([
       buscarPagina(solicitadaFeitas, { avaliador_id: usuario._id }),
       buscarPagina(solicitadaRecebidas, { avaliado_id: usuario._id }),
@@ -122,8 +117,8 @@ export default async function MinhasAvaliacoes({
     return (
       <div className="w-full">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">Minhas Avaliações</h1>
-          <p className="mt-1 text-sm text-slate-500">Média {media} · {usuario.total_avaliacoes} avaliação(ões) recebida(s)</p>
+          <h1 className="text-2xl font-bold text-slate-900">Minhas avaliações</h1>
+          <p className="mt-1 text-sm text-slate-500">Média {media} · {usuario.total_avaliacoes} {usuario.total_avaliacoes === 1 ? "avaliação recebida" : "avaliações recebidas"}</p>
         </div>
 
         <section aria-labelledby="avaliacoes-feitas" className="mb-8 space-y-4">
@@ -155,7 +150,7 @@ export default async function MinhasAvaliacoes({
     );
   }
 
-  const solicitada = parsePagina(query.page);
+  const solicitada = lerPagina(query.page);
   const listaInicial = await buscarPagina(solicitada);
   const page = paginaAtual(listaInicial, solicitada);
   const lista = page === solicitada ? listaInicial : await buscarPagina(page);
@@ -163,8 +158,8 @@ export default async function MinhasAvaliacoes({
   return (
     <div className="w-full">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Minhas Avaliações</h1>
-        <p className="mt-1 text-sm text-slate-500">Média {media} · {usuario.total_avaliacoes} avaliação(ões) recebida(s)</p>
+        <h1 className="text-2xl font-bold text-slate-900">Minhas avaliações</h1>
+        <p className="mt-1 text-sm text-slate-500">Média {media} · {usuario.total_avaliacoes} {usuario.total_avaliacoes === 1 ? "avaliação recebida" : "avaliações recebidas"}</p>
       </div>
 
       {lista.docs.length === 0 && (

@@ -63,7 +63,7 @@ describe("[F1] Desativar a própria conta", () => {
         cy.get('[data-test="dialog-desativar-conta"]')
             .should("be.visible");
 
-        cy.contains("Deseja desativar sua conta?")
+        cy.contains("Confirme que é você")
             .should("be.visible");
 
         cy.get('[data-test="botao-cancelar-desativacao"]')
@@ -84,92 +84,37 @@ describe("[F1] Desativar a própria conta", () => {
             .should("be.visible");
     });
 
-    it("deve desativar a conta e impedir um novo login", () => {
+    it("deve exigir a senha e o código do e-mail antes de desativar", () => {
         cy.get('[data-test="botao-desativar-conta"]')
             .click();
 
         cy.get('[data-test="dialog-desativar-conta"]')
             .should("be.visible");
 
-        cy.get('[data-test="botao-confirmar-desativacao"]')
+        // Sem senha não é possível pedir o código
+        cy.get('[data-test="botao-enviar-codigo"]')
+            .should("be.disabled");
+
+        // Senha errada não envia código nem desativa
+        cy.get('[data-test="campo-senha-desativacao"]')
+            .type("senha-errada", { log: false });
+        cy.get('[data-test="botao-enviar-codigo"]')
             .click();
+        cy.get('[data-test="dialog-desativar-conta"] [role="alert"]', { timeout: 15000 })
+            .should("contain.text", "Senha incorreta");
 
-        // Confirma o encerramento da sessão
-        cy.location("pathname", { timeout: 15000 })
-            .should("eq", "/login");
-
-        cy.getCookie("doai_token")
-            .should("be.null");
-
-        // Verifica a proteção das rotas autenticadas
-        cy.visit("/perfil/editar");
-
-        cy.location("pathname", { timeout: 15000 })
-            .should("eq", "/login");
-
-        // Aguarda a hidratação do formulário
-        cy.get('[data-test="credencialLogin"]').should(($campo) => {
-            expect(Object.keys($campo[0]).some((chave) => chave.startsWith("__reactProps"))
-            ).to.equal(true);
-        });
-
-        // Tenta entrar novamente com a conta desativada
-        cy.get('[data-test="credencialLogin"]')
-            .clear()
-            .type(conta.email);
-
-        cy.get('[data-test="senhaLogin"]')
+        // Senha certa leva à etapa do código (o código chega por e-mail)
+        cy.get('[data-test="campo-senha-desativacao"]')
             .clear()
             .type(conta.senha, { log: false });
-
-        cy.get('[data-test="buttonEntrar"]').click();
-
-        cy.get('[data-test="mensagemErroLogin"]', {
-            timeout: 15000,
-        })
-            .should("be.visible")
-            .and("not.be.empty")
-            .then(($mensagem) => {
-                cy.log(`Mensagem recebida: ${$mensagem.text()}`);
-            });
-
-        cy.location("pathname")
-            .should("eq", "/login");
+        cy.get('[data-test="botao-enviar-codigo"]')
+            .click();
+        cy.get('[data-test="campo-codigo-desativacao"]', { timeout: 15000 })
+            .should("be.visible");
+        cy.get('[data-test="botao-confirmar-desativacao"]')
+            .should("be.disabled");
 
         cy.getCookie("doai_token")
-            .should("be.null");
-
-        // Respeita a janela do Rate Limit interno do Better Auth antes de validar diretamente a rejeição da conta inativa
-        cy.wait(11000)
-
-        // Confirma que o backend rejeita a autenticação de uma conta efetivamente desativada.
-        cy.request({
-            method: "POST",
-            url: `${API_LOCAL}/api/auth/sign-in/email`,
-            headers: {
-                Origin: "http://localhost:5173"
-            },
-            body: {
-                email: conta.email,
-                password: conta.senha,
-                rememberMe: false
-            },
-            failOnStatusCode: false,
-            log: false
-        }).then(({ status, body, headers }) => {
-            const diagnostico = JSON.stringify({
-                status,
-                body,
-                retryAfter: headers["retry-after"],
-                rateLimit: headers["ratelimit"],
-                rateLimitPolicy: headers["ratelimit-policy"],
-                xRetryAfter: headers["x-retry-after"]
-            });
-
-            cy.log(diagnostico);
-
-            expect(status, diagnostico).to.equal(403);
-            expect(body.code).to.equal("ACCOUNT_INACTIVE");
-        });
+            .should("exist");
     });
 });

@@ -24,7 +24,7 @@ function SidebarShowcase({ categorias = categoriasDeExemplo }: { categorias?: Ca
       <div className="mx-auto flex min-h-[calc(100svh-5rem)] w-full max-w-7xl">
         <AppSidebar
           categorias={categorias}
-          locationIllustrative
+          localizacao="Vilhena - RO"
           className="md:sticky! md:top-20! md:bottom-auto! md:left-auto! md:right-auto! md:h-[calc(100svh-5rem)]! md:self-start! group-data-[collapsible=offcanvas]:hidden!"
         />
         <main className="min-w-0 flex-1 px-5 py-8">

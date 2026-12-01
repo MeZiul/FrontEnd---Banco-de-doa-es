@@ -49,7 +49,34 @@ export async function salvarPerfil(
   }
 }
 
-export async function desativarConta(): Promise<ResultadoPerfil> {
+const MENSAGENS_DESATIVACAO = [400, 403, 404, 409, 429, 503];
+
+// Etapa 1: confere a senha (se a conta tiver) e envia o código ao e-mail.
+export async function solicitarCodigoDesativacao(senha: string): Promise<ResultadoPerfil & { enviadoPara?: string }> {
+  try {
+    const token = await getToken({ permitirLoginDev: false });
+    if (!token || !(await validarSessaoNativa(token))) redirect("/login");
+    const resultado = await fetchApi<{ enviado_para: string }>("perfil/desativacao/codigo", {
+      metodo: "POST",
+      token,
+      body: senha ? { senha } : {},
+      signal: AbortSignal.timeout(20000)
+    });
+    return { sucesso: true, mensagem: "Código enviado.", enviadoPara: resultado.enviado_para };
+  } catch (erro) {
+    unstable_rethrow(erro);
+    if (erro instanceof ErroApi && [401, 498].includes(erro.status)) redirect("/login");
+    return {
+      sucesso: false,
+      mensagem: erro instanceof ErroApi && MENSAGENS_DESATIVACAO.includes(erro.status)
+        ? erro.message
+        : "Não foi possível enviar o código. Tente novamente."
+    };
+  }
+}
+
+// Etapa 2: senha + código de 6 dígitos desativam a conta autenticada.
+export async function desativarConta(senha: string, codigo: string): Promise<ResultadoPerfil> {
   try {
     // Exige uma sessão real, sem utilizar o login automático de desenvolvimento
     const token = await getToken({ permitirLoginDev: false });
@@ -62,6 +89,7 @@ export async function desativarConta(): Promise<ResultadoPerfil> {
     await fetchApi<void>("perfil", {
       metodo: "DELETE",
       token,
+      body: senha ? { senha, codigo } : { codigo },
       signal: AbortSignal.timeout(10000)
     });
   } catch (erro) {
@@ -74,8 +102,7 @@ export async function desativarConta(): Promise<ResultadoPerfil> {
     return {
       sucesso: false,
       mensagem:
-        erro instanceof ErroApi &&
-          [400, 403, 404, 409, 429].includes(erro.status)
+        erro instanceof ErroApi && MENSAGENS_DESATIVACAO.includes(erro.status)
           ? erro.message
           : "Não foi possível desativar a conta. Tente novamente."
     };

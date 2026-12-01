@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
+import { modulosPuros } from "./modulos-puros.mjs";
 
 function ambiente({
   token = "cookie-token",
@@ -121,6 +122,7 @@ function ambiente({
         };
       }
       if (nome === "@/lib/auth-native-client") return authNative;
+      if (Object.hasOwn(modulosPuros, nome)) return modulosPuros[nome];
       throw new Error(`Import inesperado: ${nome}`);
     },
   };

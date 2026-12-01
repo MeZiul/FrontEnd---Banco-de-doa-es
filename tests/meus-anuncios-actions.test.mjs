@@ -4,6 +4,7 @@ import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
 import * as validacao from "../lib/doacao-validation.ts";
+import { modulosPuros } from "./modulos-puros.mjs";
 
 // Executa as ações reais com a API isolada, sem carregar credenciais ou acessar banco.
 const fonte = readFileSync(new URL("../app/(protected)/perfil/meus-anuncios/actions.ts", import.meta.url), "utf8");
@@ -42,6 +43,7 @@ function ambiente({ status = "DISPONIVEL", dono = usuarioId, interesses = [], fa
           return {};
         },
       };
+      if (Object.hasOwn(modulosPuros, nome)) return modulosPuros[nome];
       throw new Error(`Import inesperado: ${nome}`);
     },
   };

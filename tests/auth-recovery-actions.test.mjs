@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
+import { modulosPuros } from "./modulos-puros.mjs";
 
 const require = createRequire(import.meta.url);
 
@@ -33,6 +34,7 @@ function ambiente({
       if (nome === "@/lib/auth-native-client") return authNative;
       if (nome === "@/lib/perfil-validation")
         return require("../lib/perfil-validation.ts");
+      if (Object.hasOwn(modulosPuros, nome)) return modulosPuros[nome];
       throw new Error(`Import inesperado: ${nome}`);
     },
   };

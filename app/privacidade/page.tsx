@@ -8,11 +8,11 @@ export const metadata: Metadata = { title: "Política de Privacidade | Doaí", d
 
 export default function Privacidade() {
   return (
-    <PublicSiteShell>
+    <PublicSiteShell permitirCadastroIncompleto>
       <div className="mx-auto max-w-4xl space-y-5">
         <LegalDocument
           title="Política de Privacidade"
-          updatedAt="11 de outubro de 2026"
+          updatedAt="1º de dezembro de 2026"
           introduction="Este aviso apresenta quais informações as funcionalidades atuais tratam e como você pode cuidar do que publica."
           sections={privacidadeSections}
         />

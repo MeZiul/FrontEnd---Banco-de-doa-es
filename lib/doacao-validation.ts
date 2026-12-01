@@ -45,7 +45,7 @@ export function lerNovaDoacao(dados: FormData) {
 }
 
 export function validarFotos(fotos: File[], maximo = 5) {
-  if (fotos.length > maximo) throw new ErroDoacao(`Selecione até ${maximo} foto(s).`);
+  if (fotos.length > maximo) throw new ErroDoacao(`Selecione até ${maximo === 1 ? "1 foto" : `${maximo} fotos`}.`);
   for (const foto of fotos) {
     if (!["image/jpeg", "image/png", "image/webp"].includes(foto.type) || foto.size === 0 || foto.size > MAX_FOTO) {
       throw new ErroDoacao("Use fotos JPEG, PNG ou WebP de até 4 MB cada.");

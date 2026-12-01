@@ -1,5 +1,6 @@
 import { fetchApi } from "@/lib/api";
 import { ID_DOACAO } from "@/lib/doacao-validation";
+import { lerPagina } from "@/lib/paginacao";
 import type { Paginado } from "@/types/api";
 import { CONDICOES, ORDENACOES, type CategoriaFeed, type FiltrosFeed, type ItemFeed } from "@/types/feed";
 
@@ -10,7 +11,6 @@ export function lerFiltros(query: Query): FiltrosFeed {
   const value = (key: string) => (typeof query[key] === "string" ? query[key].trim() : "");
   const condicao = value("condicao_item");
   const ordenacao = value("ordenacao");
-  const pagina = value("page");
   const uf = value("uf").toUpperCase();
   return {
     busca: value("busca"),
@@ -18,21 +18,18 @@ export function lerFiltros(query: Query): FiltrosFeed {
     cidade: value("cidade"), uf: UFS.includes(uf) ? uf : "",
     condicao_item: Object.hasOwn(CONDICOES, condicao) ? condicao as FiltrosFeed["condicao_item"] : "",
     ordenacao: Object.hasOwn(ORDENACOES, ordenacao) ? ordenacao as FiltrosFeed["ordenacao"] : "recentes",
-    page: /^\d+$/.test(pagina) && Number.isSafeInteger(Number(pagina)) && Number(pagina) > 0 ? Number(pagina) : 1,
+    page: lerPagina(value("page")),
   };
-}
-
-export function urlFeed(filtros: FiltrosFeed, page = filtros.page) {
-  const query = new URLSearchParams();
-  for (const [key, value] of Object.entries({ ...filtros, page })) {
-    if (value !== "") query.set(key, String(value));
-  }
-  return `/?${query.toString()}`;
 }
 
 export function listarFeed(filtros: FiltrosFeed) {
   const params = Object.fromEntries(Object.entries(filtros).filter(([, value]) => value !== ""));
   return fetchApi<Paginado<ItemFeed>>("itemdoacao", { params: { ...params, limit: 20 }, signal: AbortSignal.timeout(10000) });
+}
+
+// A landing resume as doações disponíveis; 100 cobre o volume atual em uma chamada.
+export function listarDoacoesLanding() {
+  return fetchApi<Paginado<ItemFeed>>("itemdoacao", { params: { ordenacao: "recentes", limit: 100 }, signal: AbortSignal.timeout(10000), revalidar: 30 });
 }
 
 export async function listarCategoriasFeed() {
@@ -41,7 +38,7 @@ export async function listarCategoriasFeed() {
   // Categorias usam "limite", itens usam "limit".
   const signal = AbortSignal.timeout(10000);
   while (true) {
-    const resultado = await fetchApi<Paginado<CategoriaFeed>>("categorias", { params: { page, limite: 100 }, signal });
+    const resultado = await fetchApi<Paginado<CategoriaFeed>>("categorias", { params: { page, limite: 100 }, signal, revalidar: 300 });
     categorias.push(...resultado.docs);
     if (!resultado.hasNextPage) return categorias;
     page += 1;

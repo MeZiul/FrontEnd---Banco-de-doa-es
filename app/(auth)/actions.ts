@@ -9,14 +9,10 @@ import { exigirVisitante } from "@/lib/auth-guest";
 import { autenticarComEmail, encerrarSessaoNativa } from "@/lib/auth-native-client";
 import { destinoInterno, lerLogin, opcoesCookieSessao, validarCadastro, validarCadastroComplementar } from "@/lib/auth-validation";
 import { getToken, validarSessaoNativa } from "@/lib/auth-server";
+import { statusDoErro } from "@/lib/erros";
 
 export type ResultadoAuth = { erro: string };
-
-function statusDoErro(erro: unknown): number | undefined {
-  if (!erro || typeof erro !== "object" || !("status" in erro))
-    return undefined;
-  return typeof erro.status === "number" ? erro.status : undefined;
-}
+export type ResultadoLogin = ResultadoAuth | { erro: null; destino: string };
 
 function mensagemErro(erro: unknown, fallback: string): ResultadoAuth {
   if (
@@ -112,7 +108,7 @@ export async function completarCadastro(entrada: unknown,): Promise<ResultadoAut
     const token = await getToken({ permitirLoginDev: false });
 
     if (!token || !(await validarSessaoNativa(token))) {
-      return { erro: "Sua sessão expirou. Faça login novamente" };
+      return { erro: "Sua sessão expirou. Faça login novamente." };
     }
 
     // Atualiza exclusivamente o cadastro do usuário autenticado
@@ -125,24 +121,28 @@ export async function completarCadastro(entrada: unknown,): Promise<ResultadoAut
     );
   } catch (erro) {
     if (erro instanceof ErroApi && [401, 498].includes(erro.status)) {
-      return { erro: "Sua sessão expirou. Faça login novamente" };
+      return { erro: "Sua sessão expirou. Faça login novamente." };
     }
 
-    return mensagemErro(erro, "Não foi possível concluir o cadastro. Tente novamente");
+    return mensagemErro(erro, "Não foi possível concluir o cadastro. Tente novamente.");
   }
 
   // Confirma que o backend concluiu efetivamente o cadastro
   if (!usuario?._id || usuario.cadastro_completo !== true) {
-    return { erro: "A API não confirmou a conclusão do cadastro" };
+    return { erro: "A API não confirmou a conclusão do cadastro." };
   }
 
   redirect("/");
 }
 
+// Com semRedirecionar, o sucesso devolve o destino para o cliente navegar
+// depois da comemoração da turminha; sem ele, redireciona no servidor.
 export async function entrar(
   entrada: unknown,
   destino: unknown,
-): Promise<ResultadoAuth> {
+  opcoes?: unknown,
+): Promise<ResultadoLogin> {
+  const semRedirecionar = typeof opcoes === "object" && opcoes !== null && (opcoes as { semRedirecionar?: unknown }).semRedirecionar === true;
   await exigirVisitante();
 
   const { email, senha, lembrar } = lerLogin(entrada);
@@ -184,7 +184,7 @@ export async function entrar(
     });
 
     if (!usuario?._id || usuario.situacao !== "ATIVO") {
-      throw new Error("A API não confirmou um perfil ativo");
+      throw new Error("A API não confirmou um perfil ativo.");
     }
   } catch (erro) {
     // Tenta revogar a sessão criada caso o perfil não seja validado
@@ -194,7 +194,7 @@ export async function entrar(
       // Preserva o erro original
     }
 
-    return mensagemErro(erro, "Não foi possível verificar os dados da sua conta");
+    return mensagemErro(erro, "Não foi possível verificar os dados da sua conta.");
   }
 
   // Persiste a sessão somente após validar o perfil
@@ -207,12 +207,10 @@ export async function entrar(
     )
   );
 
-  // Redireciona usuários com cadastro incompleto
-  if (usuario.cadastro_completo !== true) {
-    redirect("/cadastro?origem=google");
-  }
-
-  redirect(destinoInterno(destino));
+  // Usuários com cadastro incompleto vão terminar o cadastro
+  const alvo = usuario.cadastro_completo !== true ? "/cadastro?origem=google" : destinoInterno(destino);
+  if (semRedirecionar) return { erro: null, destino: alvo };
+  redirect(alvo);
 }
 
 export async function sair(): Promise<ResultadoAuth> {

@@ -44,7 +44,7 @@ test("shared URLs restore combined filters and change only the requested page", 
     busca: " Mesa & cadeira ", categoria_id: categoriaId, cidade: " Cuiabá ",
     uf: "mt", condicao_item: "USADO_BOM", ordenacao: "interessados", page: "2",
   });
-  const url = new URL(feed.urlFeed(filtros, 3), "http://frontend.local");
+  const url = new URL(`/?${new URLSearchParams(Object.entries({ ...filtros, page: 3 }).map(([chave, valor]) => [chave, String(valor)]))}`, "http://frontend.local");
   const restored = feed.lerFiltros(Object.fromEntries(url.searchParams));
   assert.equal(restored.busca, "Mesa & cadeira");
   assert.equal(restored.cidade, "Cuiabá");

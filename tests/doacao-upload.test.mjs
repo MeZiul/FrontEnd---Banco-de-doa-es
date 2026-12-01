@@ -46,6 +46,9 @@ function ambiente({
   const validation = modulo("lib/doacao-validation.ts", (name) => {
     throw new Error(name);
   });
+  const mesmaOrigem = modulo("lib/mesma-origem.ts", (name) => {
+    throw new Error(name);
+  });
   class ErroApi extends Error {}
   const route = modulo("app/api/doacoes/[id]/fotos/route.ts", (name) => {
     if (name === "next/cache") return { revalidatePath() {} };
@@ -66,6 +69,7 @@ function ambiente({
         },
       };
     if (name === "@/lib/doacao-validation") return validation;
+    if (name === "@/lib/mesma-origem") return mesmaOrigem;
     throw new Error(name);
   });
   return {

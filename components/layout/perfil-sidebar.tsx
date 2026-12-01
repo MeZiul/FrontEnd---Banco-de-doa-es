@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Store, Inbox, Pencil, Star, FileText, LogOut, ChevronRight, Flag } from "lucide-react";
+import { Store, Inbox, Pencil, Star, FileText, LogOut, ChevronRight, Flag, CircleHelp, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BotaoSair } from "@/components/auth/logout-button";
+import { AvatarUsuario } from "@/components/shared/avatar-usuario";
 
 const grupos = [
   {
@@ -12,17 +13,17 @@ const grupos = [
     itens: [
       {
         href: "/perfil/meus-anuncios",
-        label: "Meus Anúncios",
+        label: "Meus anúncios",
         icon: Store
       },
       {
         href: "/perfil/minhas-solicitacoes",
-        label: "Minhas Solicitações",
+        label: "Minhas solicitações",
         icon: Inbox
       },
       {
         href: "/perfil/minhas-avaliacoes",
-        label: "Minhas Avaliações",
+        label: "Minhas avaliações",
         icon: Star
       },
       {
@@ -37,29 +38,35 @@ const grupos = [
     itens: [
       {
         href: "/perfil/editar",
-        label: "Editar Perfil",
+        label: "Editar perfil",
         icon: Pencil
       },
       {
-        href: "/perfil/termos",
+        href: "/ajuda",
+        label: "Central de Ajuda",
+        icon: CircleHelp
+      },
+      {
+        href: "/termos",
         label: "Termos de Uso",
         icon: FileText
+      },
+      {
+        href: "/privacidade",
+        label: "Privacidade",
+        icon: ShieldCheck
       }
     ]
   }
 ];
 
-function iniciais(nome: string) {
-  const partes = nome.trim().split(/\s+/);
-  return ((partes[0]?.[0] ?? "") + (partes.length > 1 ? partes[partes.length - 1][0] : "")).toUpperCase();
-}
-
 type PerfilSidebarProps = {
   nome: string;
   email: string;
+  foto?: string | null;
 };
 
-export function PerfilSidebar({ nome, email }: PerfilSidebarProps) {
+export function PerfilSidebar({ nome, email, foto }: PerfilSidebarProps) {
   const pathname = usePathname();
 
   return (
@@ -67,9 +74,7 @@ export function PerfilSidebar({ nome, email }: PerfilSidebarProps) {
 
       {/* Identificação do usuário */}
       <div className="flex items-center gap-3 px-2 py-3">
-        <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-blue-600 text-base font-semibold text-white">
-          {iniciais(nome)}
-        </div>
+        <AvatarUsuario nome={nome} foto={foto} className="size-12 text-base" />
 
         <div className="min-w-0 flex-1">
           <p

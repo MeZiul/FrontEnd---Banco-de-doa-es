@@ -10,6 +10,7 @@ import type { Solicitacao, StatusSolicitacao } from "@/types/solicitacao";
 import { ContatoWhatsApp } from "@/components/perfil/contato-whatsapp";
 import { CancelarSolicitacaoForm } from "@/components/perfil/cancelar-solicitacao-form";
 import { fotoFeed } from "@/lib/feed";
+import { lerPagina } from "@/lib/paginacao";
 import { FeedPhoto } from "@/components/feed/feed-photo";
 
 const ITENS_POR_PAGINA = 5;
@@ -25,12 +26,6 @@ const statusInfo: Record<StatusSolicitacao, { label: string; className: string; 
 
 function formatarData(data: string) {
   return new Date(data).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
-}
-
-function lerPagina(valor?: string) {
-  return valor && /^\d+$/.test(valor) && Number.isSafeInteger(Number(valor)) && Number(valor) > 0
-    ? Number(valor)
-    : 1;
 }
 
 export default async function MinhasSolicitacoes({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
@@ -49,7 +44,7 @@ export default async function MinhasSolicitacoes({ searchParams }: { searchParam
     return (
       <div className="w-full">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">Minhas Solicitações</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Minhas solicitações</h1>
           <p className="text-slate-500 mt-1">Doações nas quais você demonstrou interesse.</p>
         </div>
         <section role="alert" className="rounded-2xl border bg-white p-6">
@@ -85,7 +80,7 @@ export default async function MinhasSolicitacoes({ searchParams }: { searchParam
     <div className="w-full">
       {/* Cabeçalho da Página mantendo o texto da referência */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Minhas Solicitações</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Minhas solicitações</h1>
         <p className="text-slate-500 mt-1">Doações nas quais você demonstrou interesse.</p>
       </div>
 
@@ -143,6 +138,8 @@ export default async function MinhasSolicitacoes({ searchParams }: { searchParam
                     <ContatoWhatsApp
                       telefone={solicitacao.usuario_doador_id.telefone}
                       nome={solicitacao.usuario_doador_id.nome}
+                      item={solicitacao.item_id.titulo}
+                      papel="interessado"
                     />
                   )}
 

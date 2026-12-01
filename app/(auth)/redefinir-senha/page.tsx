@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import EsquerdaAutenticacao from "@/components/auth/esqueda-autenticacao";
+import EsquerdaAutenticacao from "@/components/auth/esquerda-autenticacao";
 import { RecuperacaoForm } from "@/components/auth/recuperacao-form";
 
 export const metadata: Metadata = { robots: { index: false, follow: false }, referrer: "no-referrer" };
