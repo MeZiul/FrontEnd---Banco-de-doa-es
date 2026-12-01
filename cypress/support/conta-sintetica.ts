@@ -19,4 +19,5 @@ export function criarContaSintetica() {
 }
 
 // Nunca usar a origem do frontend ou uma URL remota para criar massa de testes.
-export const API_LOCAL = "http://127.0.0.1:7340";
+// API exclusiva para testes Cypress
+export const API_LOCAL = "http://localhost:7341";
