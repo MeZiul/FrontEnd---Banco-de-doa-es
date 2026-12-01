@@ -223,13 +223,14 @@ export function SignupForm({
               <CampoSenha data-test="senhaCadastro"
                 id="password"
                 autoComplete="new-password"
+                maxLength={72}
                 required
                 className="bg-background"
                 value={dados.senha}
                 onChange={(e) => atualizarCampo("senha", e.target.value)}
               />
               <FieldDescription>
-                De 8 a 128 caracteres, com maiúscula, minúscula, número e um símbolo @$!%*?&.
+                De 8 a 72 caracteres, com maiúscula, minúscula, número e um símbolo @$!%*?&.
               </FieldDescription>
             </Field>
           )}
@@ -240,6 +241,7 @@ export function SignupForm({
               <CampoSenha data-test="confirmarSenhaCadastro"
                 id="confirm-password"
                 autoComplete="new-password"
+                maxLength={72}
                 required
                 className="bg-background"
                 value={dados.confirmarSenha}
