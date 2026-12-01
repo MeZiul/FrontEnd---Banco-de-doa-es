@@ -33,7 +33,7 @@ export default async function ProtectedLayout({ children }: LayoutProps<"/">) {
           <Link href="/busca" className="hover:text-blue-600" aria-label="Explorar doações" title="Explorar doações"><Compass className="h-6 w-6" aria-hidden="true" /></Link>
           <Link href="/perfil/meus-anuncios" className="hover:text-blue-600" aria-label="Meus anúncios" title="Meus anúncios"><Package className="h-6 w-6" aria-hidden="true" /></Link>
           <Link href="/perfil/notificacoes" className="relative hover:text-blue-600" aria-label={naoLidas === null ? 'Notificações: contador indisponível' : `Notificações: ${naoLidas} não lidas`}><Bell className="h-6 w-6" aria-hidden="true" />{naoLidas !== null && naoLidas > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">{naoLidas > 99 ? '99+' : naoLidas}</span>}</Link>
-          <UserDropdown usuario={{ nome: usuario.nome, email: usuario.email, perfil: usuario.perfil }} />
+          <UserDropdown usuario={{ nome: usuario.nome, email: usuario.email, perfil: usuario.perfil, foto: usuario.foto_perfil }} />
         </nav>
       </header>
       <div className="flex flex-1 w-full">{children}</div>

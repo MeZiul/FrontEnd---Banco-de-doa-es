@@ -10,6 +10,7 @@ export default async function PerfilLayout({ children }: LayoutProps<"/perfil">)
             <PerfilSidebar
                 nome={usuario.nome}
                 email={usuario.email}
+                foto={usuario.foto_perfil}
             />
 
             {/* Área Principal */}
