@@ -72,7 +72,10 @@ export async function PublicSiteShell({ children, exploreSidebar = false, catego
           {children}
         </main>
       )}
-      <footer className="border-t border-slate-200 bg-white">
+      {/* Com a barra lateral fixa da exploração aberta, o rodapé começa depois dela. */}
+      <footer className={exploreSidebar
+        ? "border-t border-slate-200 bg-white transition-[padding] duration-200 ease-linear md:group-has-[[data-slot=sidebar][data-state=expanded]]/sidebar-wrapper:pl-(--sidebar-width)"
+        : "border-t border-slate-200 bg-white"}>
         <div className="flex flex-col gap-4 px-5 py-6 md:px-8 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
           <p>Doaí · Um novo caminho para o que ainda pode ser útil.</p>
           <nav aria-label="Informações e ajuda" className="flex flex-wrap gap-x-5 gap-y-2 font-medium">
