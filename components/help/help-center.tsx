@@ -161,14 +161,13 @@ export function HelpCenter({ emailConta }: { emailConta?: string }) {
         <article className="rounded-3xl border border-amber-300 bg-amber-50 p-6">
           <Bug className="size-7 text-amber-900" aria-hidden="true" />
           <h2 className="mt-4 text-lg font-bold text-slate-950">Algo não funcionou?</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-700">Relate o problema pelo formulário abaixo. Ele chega direto ao painel da equipe, sem precisar de conta em outro sistema.</p>
-          <a href="#relatar-problema" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
-            Relatar um problema
-          </a>
+          <p className="mt-2 text-sm leading-relaxed text-slate-700">Conte o que aconteceu num formulário rápido. O relato chega direto à equipe, sem precisar de conta em outro sistema.</p>
+          <RelatarProblema
+            emailConta={emailConta}
+            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800"
+          />
         </article>
       </section>
-
-      <RelatarProblema emailConta={emailConta} />
     </div>
   );
 }
