@@ -36,8 +36,14 @@ export function LoginForm({
 
     iniciarLogin(async () => {
       try {
-        const resultado = await entrar({ email, senha: password, lembrar }, destinoSeguro)
-        setErro(resultado.erro)
+        const resultado = await entrar({ email, senha: password, lembrar }, destinoSeguro, { semRedirecionar: true })
+        if (resultado.erro !== null) return setErro(resultado.erro)
+
+        // A turminha comemora antes de sair; ela informa quanto esperar (0 se estiver oculta).
+        const aviso = new CustomEvent("doai:login-sucesso", { detail: { aguardar: 0 } })
+        window.dispatchEvent(aviso)
+        if (aviso.detail.aguardar > 0) await new Promise(resolver => setTimeout(resolver, aviso.detail.aguardar))
+        window.location.assign(resultado.destino)
       } catch (erro) {
         unstable_rethrow(erro)
         setErro("Não foi possível realizar o login. Tente novamente.")
