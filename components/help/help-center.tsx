@@ -42,7 +42,7 @@ const grupos: { titulo: string; perguntas: Pergunta[] }[] = [
       },
       {
         pergunta: "Quantas fotos posso enviar?",
-        resposta: <p>Até cinco fotos por anúncio, em JPEG, PNG ou WebP, com até 5MB cada. A primeira foto é a capa que aparece na busca.</p>,
+        resposta: <p>Até cinco fotos por anúncio, em JPEG, PNG ou WebP, com até 4 MB cada. A primeira foto é a capa que aparece na busca.</p>,
       },
       {
         pergunta: "Como aceito ou recuso um interessado?",

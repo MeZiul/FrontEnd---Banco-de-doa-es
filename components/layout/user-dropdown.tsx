@@ -5,15 +5,15 @@ import Link from "next/link";
 import { ChevronDown, HandHeart, LogOut, Package, ShieldCheck, UserRound } from "lucide-react";
 import { BotaoSair } from "@/components/auth/logout-button";
 import { cn } from "@/lib/utils";
+import { AvatarUsuario } from "@/components/shared/avatar-usuario";
 
 const item = "flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-800 focus-visible:bg-blue-50 focus-visible:text-blue-800 focus-visible:outline-none";
 const icone = "size-4 shrink-0 text-slate-400";
 
-export default function UserDropdown({ usuario }: { usuario: { nome: string; email: string; perfil: string } }) {
+export default function UserDropdown({ usuario }: { usuario: { nome: string; email: string; perfil: string; foto?: string | null } }) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
-  const iniciais = usuario.nome.trim().split(/\s+/).slice(0, 2).map(parte => parte[0]).join("").toUpperCase() || "U";
   const fechar = () => setIsOpen(false);
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function UserDropdown({ usuario }: { usuario: { nome: string; ema
         onClick={() => setIsOpen(!isOpen)}
         className="group flex items-center gap-1 rounded-full p-0.5 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
       >
-        <span className="flex size-9 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">{iniciais}</span>
+        <AvatarUsuario nome={usuario.nome} foto={usuario.foto} className="size-9 text-sm" />
         <ChevronDown aria-hidden="true" className={cn("size-4 text-slate-500 transition-transform duration-200", isOpen && "rotate-180")} />
       </button>
 
@@ -50,7 +50,7 @@ export default function UserDropdown({ usuario }: { usuario: { nome: string; ema
         )}
       >
         <div className="mb-1 flex items-center gap-3 border-b border-slate-100 px-3 pb-3 pt-2">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">{iniciais}</span>
+          <AvatarUsuario nome={usuario.nome} foto={usuario.foto} className="size-10 text-sm" />
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-slate-900">{usuario.nome}</p>
             <p className="truncate text-xs text-slate-500">{usuario.email}</p>

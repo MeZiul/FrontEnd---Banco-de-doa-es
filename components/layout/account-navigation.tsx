@@ -20,5 +20,5 @@ export async function AccountNavigation() {
   const usuario = await buscarUsuarioLogado();
   if (usuario === "indisponivel") return <Link href="/perfil" className="text-blue-700 underline">Minha conta (temporariamente indisponível)</Link>;
   if (!usuario) return <><Link href="/login" className={LINK_CABECALHO}>Entrar</Link><Link href="/cadastro" className="rounded-lg bg-blue-700 px-4 py-2.5 text-white hover:bg-blue-800">Criar conta</Link></>;
-  return <><Link href="/perfil/meus-anuncios" className={LINK_CABECALHO}>Meus anúncios</Link><Link href="/perfil/notificacoes" className={LINK_CABECALHO}>Notificações</Link><UserDropdown usuario={{ nome: usuario.nome, email: usuario.email, perfil: usuario.perfil }} /></>;
+  return <><Link href="/perfil/meus-anuncios" className={LINK_CABECALHO}>Meus anúncios</Link><Link href="/perfil/notificacoes" className={LINK_CABECALHO}>Notificações</Link><UserDropdown usuario={{ nome: usuario.nome, email: usuario.email, perfil: usuario.perfil, foto: usuario.foto_perfil }} /></>;
 }
