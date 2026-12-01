@@ -138,6 +138,8 @@ export default async function MinhasSolicitacoes({ searchParams }: { searchParam
                     <ContatoWhatsApp
                       telefone={solicitacao.usuario_doador_id.telefone}
                       nome={solicitacao.usuario_doador_id.nome}
+                      item={solicitacao.item_id.titulo}
+                      papel="interessado"
                     />
                   )}
 

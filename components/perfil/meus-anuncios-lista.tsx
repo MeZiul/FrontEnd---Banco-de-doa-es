@@ -177,6 +177,8 @@ function CardAnuncio({ item, ativo }: { item: MeuAnuncio; ativo: boolean }) {
             <ContatoWhatsApp
               telefone={interesse.usuario_interessado_id.telefone}
               nome={interesse.usuario_interessado_id.nome}
+              item={item.titulo}
+              papel="doador"
             />
           )}
         </div>)}
