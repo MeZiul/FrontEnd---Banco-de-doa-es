@@ -626,6 +626,25 @@ test("resposta sem token e erro de transporte não gravam cookie de sessão", as
   assert.equal(falha.cookiesEscritos.length, 0);
 });
 
+test("login com semRedirecionar devolve o destino em vez de redirecionar, depois de gravar a sessão", async () => {
+  const app = ambiente({
+    token: "revogada",
+    sessionResponse: { data: null, error: null },
+  });
+  const resultado = await app
+    .carregar("app/(auth)/actions.ts")
+    .entrar({ email: "pessoa@example.test", senha: "exemplo" }, "/perfil", { semRedirecionar: true });
+  assert.equal(resultado.erro, null);
+  assert.equal(resultado.destino, "/perfil");
+  assert.equal(app.cookiesEscritos[0][1], "nova-sessao");
+
+  const externo = ambiente({ token: "revogada", sessionResponse: { data: null, error: null } });
+  const resultadoExterno = await externo
+    .carregar("app/(auth)/actions.ts")
+    .entrar({ email: "pessoa@example.test", senha: "exemplo" }, "https://malicioso.example", { semRedirecionar: true });
+  assert.ok(resultadoExterno.destino.startsWith("/"), "destino externo vira caminho interno");
+});
+
 test("sign-out Better Auth limpa o cookie após revogar ou confirmar sessão já expirada", async () => {
   const app = ambiente({ token: "sessao-valida" });
   await assert.rejects(

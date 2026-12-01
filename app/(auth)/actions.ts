@@ -12,6 +12,7 @@ import { getToken, validarSessaoNativa } from "@/lib/auth-server";
 import { statusDoErro } from "@/lib/erros";
 
 export type ResultadoAuth = { erro: string };
+export type ResultadoLogin = ResultadoAuth | { erro: null; destino: string };
 
 function mensagemErro(erro: unknown, fallback: string): ResultadoAuth {
   if (
@@ -134,10 +135,14 @@ export async function completarCadastro(entrada: unknown,): Promise<ResultadoAut
   redirect("/");
 }
 
+// Com semRedirecionar, o sucesso devolve o destino para o cliente navegar
+// depois da comemoração da turminha; sem ele, redireciona no servidor.
 export async function entrar(
   entrada: unknown,
   destino: unknown,
-): Promise<ResultadoAuth> {
+  opcoes?: unknown,
+): Promise<ResultadoLogin> {
+  const semRedirecionar = typeof opcoes === "object" && opcoes !== null && (opcoes as { semRedirecionar?: unknown }).semRedirecionar === true;
   await exigirVisitante();
 
   const { email, senha, lembrar } = lerLogin(entrada);
@@ -202,12 +207,10 @@ export async function entrar(
     )
   );
 
-  // Redireciona usuários com cadastro incompleto
-  if (usuario.cadastro_completo !== true) {
-    redirect("/cadastro?origem=google");
-  }
-
-  redirect(destinoInterno(destino));
+  // Usuários com cadastro incompleto vão terminar o cadastro
+  const alvo = usuario.cadastro_completo !== true ? "/cadastro?origem=google" : destinoInterno(destino);
+  if (semRedirecionar) return { erro: null, destino: alvo };
+  redirect(alvo);
 }
 
 export async function sair(): Promise<ResultadoAuth> {

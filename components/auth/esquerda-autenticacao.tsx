@@ -36,7 +36,7 @@ export default function EsquerdaAutenticacao({ variante }: { variante?: Variante
 
             {/* Centro: a turminha de objetos doados acompanha o formulário */}
             <div className={`flex flex-1 items-center justify-center py-8 ${estilos.palco}`}>
-                <Turminha className="max-w-[34rem]" />
+                <Turminha className="max-w-[40rem]" />
             </div>
 
             {/* Rodapé: Texto */}
