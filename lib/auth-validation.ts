@@ -38,6 +38,7 @@ export function validarCadastro(entrada: unknown): Validacao<Cadastro> {
     return { erro: "Informe o telefone com DDD, ex.: (69) 99999-0000." };
   }
   if (dados.senha !== texto(valor.confirmarSenha)) return { erro: "As senhas não coincidem." };
+  if (new TextEncoder().encode(dados.senha).byteLength > 72) return { erro: "A senha deve ter no máximo 72 bytes." };
   if (valor.termos !== true) return { erro: "Você precisa aceitar os termos de uso e a política de privacidade." };
   return { dados };
 }

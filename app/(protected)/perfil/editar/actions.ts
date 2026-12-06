@@ -18,7 +18,7 @@ export async function salvarPerfil(
   form: FormData
 ): Promise<ResultadoPerfil> {
   const entrada = Object.fromEntries(
-    ["nome", "email", "telefone", "cidade", "uf", "bio"].map((campo) => [campo, form.get(campo)])
+    ["nome", "telefone", "cidade", "uf", "bio"].map((campo) => [campo, form.get(campo)])
   );
 
   try {

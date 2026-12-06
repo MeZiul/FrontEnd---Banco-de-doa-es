@@ -125,7 +125,7 @@ export function DesativarContaForm({ precisaSenha }: { precisaSenha: boolean }) 
                                     autoComplete="current-password"
                                     maxLength={128}
                                     autoFocus
-                                    disabled={pendente}
+                                    readOnly={pendente}
                                     data-test="campo-senha-desativacao"
                                 />
                             </div>
@@ -146,7 +146,7 @@ export function DesativarContaForm({ precisaSenha }: { precisaSenha: boolean }) 
                                     pattern="[0-9]{6}"
                                     maxLength={6}
                                     autoFocus
-                                    disabled={pendente}
+                                    readOnly={pendente}
                                     className="text-center font-mono text-xl tracking-[0.5em]"
                                     data-test="campo-codigo-desativacao"
                                 />

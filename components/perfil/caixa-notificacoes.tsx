@@ -95,7 +95,7 @@ export function CaixaNotificacoes({ notificacoes, total }: { notificacoes: Notif
             <AlertDialogHeader>
               <AlertDialogTitle>Apagar todas as notificações?</AlertDialogTitle>
               <AlertDialogDescription>
-                {total === 1 ? "A notificação será apagada" : `As ${total} notificações serão apagadas`} e não poderão ser recuperadas.
+                {total === 1 ? "Sua notificação será apagada e não poderá ser recuperada." : "Todas as suas notificações serão apagadas e não poderão ser recuperadas."}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

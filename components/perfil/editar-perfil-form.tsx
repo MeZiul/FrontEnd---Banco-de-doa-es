@@ -13,7 +13,7 @@ import { CidadeSelect } from "@/components/shared/cidade-select";
 
 export function EditarPerfilForm({ perfil }: { perfil: DadosPerfil }) {
   const [dados, setDados] = useState({ ...perfil, telefone: mascararTelefone(perfil.telefone) });
-  const campo = (nome: keyof DadosPerfil) => ({
+  const campo = (nome: keyof Omit<DadosPerfil, "email">) => ({
     value: dados[nome],
     onChange: (
       event: React.ChangeEvent<
@@ -56,13 +56,9 @@ export function EditarPerfilForm({ perfil }: { perfil: DadosPerfil }) {
           <Label htmlFor="perfil-email">E-mail</Label>
           <Input
             id="perfil-email"
-            name="email"
-            {...campo("email")}
+            value={perfil.email}
             type="email"
-            autoComplete="email"
-            maxLength={254}
-            required
-            disabled={pending}
+            readOnly
           />
         </div>
         <div className="space-y-2">
