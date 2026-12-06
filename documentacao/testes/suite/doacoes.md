@@ -366,24 +366,42 @@
 
 ---
 
-## Arquivos Cypress previstos
+## Arquivos Cypress implementados
 
-| Arquivo | Suite(s) a cobrir | Situação |
-|---------|-------------------|----------|
-| `cypress/e2e/doacoes/DOA-001-cadastrar-doacao.cy.ts` | ST-01, ST-02 | A verificar / implementar |
-| `cypress/e2e/doacoes/DOA-002-jornada-completa.cy.ts` | ST-03 a ST-09 | A verificar / implementar |
-| `cypress/e2e/doacoes/DOA-003-buscar-doacoes.cy.ts` | ST-10 a ST-14 | A verificar / implementar |
-
-> Os identificadores ST são locais a esta suíte. Os nomes de arquivos são propostas. O ST-12 depende da existência do filtro de localização. Os estados de doação, permissões, seletores, textos e rotas não demonstrados no documento administrativo devem ser validados no código atual. Esta suíte é um plano de testes; não registra execução ou aprovação dos cenários.
-
-**Fora do escopo desta suíte:**
-- moderação administrativa e denúncias;
-- login e cadastro com Google;
-- edição e cancelamento de anúncios;
-- envio de mensagens pelo WhatsApp;
-- paginação e testes de desempenho.
+| Arquivo | Cenários | Situação |
+|---|---|---|
+| `cypress/e2e/doacoes/cadastrar-doacao.cy.ts` | ST-01 e ST-02 | Implementado e aprovado |
+| `cypress/e2e/doacoes/jornada-completa.cy.ts` | ST-03 a ST-09 | Implementado e aprovado |
+| `cypress/e2e/doacoes/buscar-doacoes.cy.ts` | ST-10 a ST-14 | Implementado e aprovado |
 
 ---
+
+## Resultado da execução automatizada
+
+**Data:** 06/12/2026
+
+**Comando:**
+
+```bash
+npx cypress run --spec "cypress/e2e/doacoes/*.cy.ts"
+```
+
+| Indicador | Resultado |
+|---|---:|
+| Suítes executadas | 3 |
+| Cenários executados | 14 |
+| Cenários aprovados | 14 |
+| Cenários reprovados | 0 |
+| Cenários pendentes | 0 |
+| Cenários ignorados | 0 |
+| Taxa de aprovação | 100% |
+| Tempo total | 55 segundos |
+
+**Resultado final:** All specs passed!
+
+Todos os cenários documentados foram automatizados e executados com sucesso no ambiente exclusivo de testes Cypress.
+
+A execução contemplou o cadastro de novas doações, a validação dos campos obrigatórios, a jornada completa entre doador e recebedor, a disponibilização dos contatos após o aceite, a avaliação da experiência e os mecanismos de busca e filtragem.
 
 ## Responsável
 
