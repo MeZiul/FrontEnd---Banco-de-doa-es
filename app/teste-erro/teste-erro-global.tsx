@@ -1,22 +1,26 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 export function TesteErroGlobal() {
     const [falha, setFalha] = useState(false)
-    const [hidratado, setHidratado] = useState(false)
+    const simuladorRef = useRef<HTMLSpanElement>(null)
 
     useEffect(() => {
+        const simulador = simuladorRef.current
+
         function provocarErro() {
             setFalha(true)
         }
 
         window.addEventListener("e2e:erro-global", provocarErro)
 
-        setHidratado(true)
+        simulador?.setAttribute("data-ready", "true")
 
         return () => {
             window.removeEventListener("e2e:erro-global", provocarErro)
+
+            simulador?.setAttribute("data-ready", "false")
         }
     }, [])
 
@@ -25,6 +29,6 @@ export function TesteErroGlobal() {
     }
 
     return (
-        <span hidden data-test="simulador-erro-global" data-ready={hidratado} />
+        <span ref={simuladorRef} hidden data-test="simulador-erro-global" data-ready="false" />
     )
 }

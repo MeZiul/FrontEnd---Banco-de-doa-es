@@ -43,6 +43,8 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
                                 Tentar novamente
                             </button>
 
+                            {/* A navegação nativa permite recuperar a aplicação após uma falha no layout raiz. */}
+                            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                             <a href="/"
                                 className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             >
