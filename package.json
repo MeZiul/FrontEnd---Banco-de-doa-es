@@ -4,6 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 5173",
+    "dev:cypress": "cross-env API_INTERNAL_URL=http://localhost:7341 NEXT_PUBLIC_API_URL=http://localhost:7341 DEV_LOGIN_EMAIL= DEV_LOGIN_SENHA= next dev -p 5173",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
     "build": "next build",
     "start": "next start -p 5173",
     "lint": "eslint",
@@ -35,6 +38,7 @@
     "@types/node": "^20.19.43",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cross-env": "^10.1.0",
     "cypress": "^16.3.0",
     "eslint": "^9",
     "eslint-config-next": "^16.4.0",
