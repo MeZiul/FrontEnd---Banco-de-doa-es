@@ -72,3 +72,19 @@ Para publicar na VM, siga o [roteiro de implantação](documentacao/implantacao/
 ## Limitações conhecidas
 
 Há alertas residuais de dependências acompanhados nas issues. O envio real de recuperação de senha depende da configuração SMTP da API. A fonte Figma é referência funcional; o design aplicado e os componentes atuais prevalecem.
+
+### Testes E2E — Páginas de erro
+
+Com o backend em execução, inicialize o ambiente de testes:
+
+```bash
+npm run test:erros:setup
+```
+
+Em outro terminal, execute:
+
+```bash
+npm run test:erros
+```
+
+Consulte a [documentação dos testes de páginas de erro](docs/testes/paginas-erro.md) para informações sobre cobertura, configuração e solução de problemas.

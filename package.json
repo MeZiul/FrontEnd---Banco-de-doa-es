@@ -9,7 +9,9 @@
     "lint": "eslint",
     "storybook": "storybook dev -p 6006 --disable-telemetry",
     "build-storybook": "storybook build --disable-telemetry",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:erros:setup": "node tests/e2e-erros-server.mjs",
+    "test:erros": "cypress run --config baseUrl=http://localhost:5174 --spec cypress/e2e/paginas-erro.cy.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
