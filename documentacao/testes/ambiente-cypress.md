@@ -318,6 +318,50 @@ Desenvolvimento normal:
 npm run dev
 ```
 
+### Execução da suíte de páginas personalizadas de erro
+
+A suíte `cypress/e2e/paginas-erro.cy.ts` utiliza um ambiente específico, distinto do ambiente Cypress convencional.
+
+A aplicação deve ser executada em modo de produção, com a variável `E2E_TEST=true`, permitindo o funcionamento dos simuladores de Error Boundary e Global Error.
+
+| Configuração | Valor |
+|---|---|
+| Porta do frontend | 5174 |
+| NODE_ENV | production |
+| E2E_TEST | true |
+| Navegador | Chrome |
+| Script de preparação | tests/e2e-erros-server.mjs |
+
+**Inicialização do ambiente:**
+
+```bash
+npm run test:erros:setup
+```
+
+**Execução dos testes:**
+
+```bash
+npm run test:erros -- --browser chrome
+```
+
+A execução convencional na porta 5173 não disponibiliza os simuladores de erro quando a variável E2E_TEST está desabilitada, fazendo com que a rota `/teste-erro` apresente a página 404.
+
+#### Resultado da validação — 06/12/2026
+
+| Cenário | Testes | Aprovados |
+|---|---:|---:|
+| Página 404 | 6 | 6 |
+| Error Boundary | 5 | 5 |
+| Global Error | 4 | 4 |
+| **Total** | **15** | **15** |
+
+- Taxa de aprovação: 100%.
+- Tempo de execução: 4 segundos.
+- Falhas: 0.
+- Testes ignorados: 0.
+
+A suíte foi validada com sucesso utilizando a infraestrutura originalmente prevista pelo projeto, sem necessidade de alterações em seus testes automatizados.
+
 ## 11. Boas práticas
 
 - Não executar testes E2E contra a API de produção.
